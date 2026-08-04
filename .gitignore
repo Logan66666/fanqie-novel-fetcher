@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# CLI 导出数据（library/search 抓取结果，勿提交）
+# 注意：data/ 下含源码脚本（_gen_intro.py / apply_categories.py），需白名单放行
+data/*
+!data/_gen_intro.py
+!data/apply_categories.py
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志
+*.log
+
+# 持久化会话（含 cookie / 登录态，禁止提交）
+.session_state.json
+
+# 运行时缓存 / 探测残留（本地生成，勿提交）
+scripts/.plaintext_cache.json
+scripts/.search_guess_cache.json
+scripts/.niche_scan.json
+scripts/categories.refreshed.json
+
+.workbuddy/

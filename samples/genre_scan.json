@@ -1,0 +1,162 @@
+[
+  {
+    "genre": "都市",
+    "category_id": 1,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 63585,
+    "avgRead": 16961
+  },
+  {
+    "genre": "玄幻",
+    "category_id": 7,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 80270,
+    "avgRead": 20080
+  },
+  {
+    "genre": "悬疑",
+    "category_id": 10,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 28152,
+    "avgRead": 3156
+  },
+  {
+    "genre": "甜宠",
+    "category_id": 96,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 31184,
+    "avgRead": 11482
+  },
+  {
+    "genre": "历史古代",
+    "category_id": 273,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 58147,
+    "avgRead": 6022
+  },
+  {
+    "genre": "系统",
+    "category_id": 19,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 16556,
+    "avgRead": 6319
+  },
+  {
+    "genre": "末世",
+    "category_id": 68,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 22106,
+    "avgRead": 5697
+  },
+  {
+    "genre": "纯爱",
+    "category_id": 1012,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 15353,
+    "avgRead": 2438
+  },
+  {
+    "genre": "种田",
+    "category_id": 23,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 27155,
+    "avgRead": 7511
+  },
+  {
+    "genre": "无限流",
+    "category_id": 70,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 6898,
+    "avgRead": 1778
+  },
+  {
+    "genre": "体育",
+    "category_id": 15,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 12363,
+    "avgRead": 2053
+  },
+  {
+    "genre": "乡村",
+    "category_id": 11,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 390923,
+    "avgRead": 55554
+  },
+  {
+    "genre": "克苏鲁",
+    "category_id": 705,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 35295,
+    "avgRead": 4959
+  },
+  {
+    "genre": "传统玄幻",
+    "category_id": 258,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 56869,
+    "avgRead": 10769
+  },
+  {
+    "genre": "赘婿",
+    "category_id": 25,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 17475,
+    "avgRead": 7886
+  },
+  {
+    "genre": "神豪",
+    "category_id": 20,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 65964,
+    "avgRead": 11018
+  },
+  {
+    "genre": "穿书",
+    "category_id": 382,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 28439,
+    "avgRead": 9219
+  },
+  {
+    "genre": "年代",
+    "category_id": 79,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 24252,
+    "avgRead": 5544
+  },
+  {
+    "genre": "萌宝",
+    "category_id": 28,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 19597,
+    "avgRead": 5123
+  },
+  {
+    "genre": "团宠",
+    "category_id": 94,
+    "libTotal": 10000,
+    "searchTotal": 300,
+    "maxRead": 31910,
+    "avgRead": 7851
+  }
+]

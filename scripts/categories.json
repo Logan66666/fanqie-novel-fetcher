@@ -1,0 +1,4568 @@
+{
+  "version": 2,
+  "source": "categories mapping (verified reliable, category_id matches live site)",
+  "description": "番茄小说书库分类映射。每行对应一个「读者性别 × 内容分类」组合的完整参数。category_id 是接口 /api/author/library/book_list/v0/ 的 category_id 参数值。audience1 = 男频(gender=1), audience0 = 女频(gender=2), 无前缀 = 不限(gender=-1)。",
+  "gender_map": {
+    "男频": {
+      "api_value": 1,
+      "audience_prefix": "audience1"
+    },
+    "女频": {
+      "api_value": 2,
+      "audience_prefix": "audience0"
+    },
+    "不限": {
+      "api_value": -1,
+      "audience_prefix": ""
+    }
+  },
+  "library_api_params": {
+    "endpoint": "/api/author/library/book_list/v0/",
+    "method": "GET",
+    "params": {
+      "page_count": {
+        "type": "int",
+        "default": 18,
+        "desc": "每页条数（建议 18）"
+      },
+      "page_index": {
+        "type": "int",
+        "default": 0,
+        "desc": "页码（从 0 开始）"
+      },
+      "gender": {
+        "type": "int",
+        "default": -1,
+        "desc": "频道：-1=不限, 1=男频, 2=女频"
+      },
+      "category_id": {
+        "type": "int",
+        "default": -1,
+        "desc": "分类 id（见本文件 categories 列表）"
+      },
+      "creation_status": {
+        "type": "int",
+        "default": -1,
+        "desc": "连载状态：-1=不限, 0=连载中, 1=已完结"
+      },
+      "word_count": {
+        "type": "int",
+        "default": -1,
+        "desc": "字数区间：-1=全部, 0=30万以下, 1=30-50万, 2=50-100万, 3=100-200万, 4=200万以上（5/6 回退为全部）"
+      },
+      "book_type": {
+        "type": "int",
+        "default": -1,
+        "desc": "书籍类型：-1=不限, 2=正常（其他值返回错误）"
+      },
+      "sort": {
+        "type": "int",
+        "default": 0,
+        "desc": "排序：0=最热, 1=最新, 2=字数降序（3/4 回退为最热）"
+      }
+    }
+  },
+  "categories": [
+    {
+      "name": "女频悬疑",
+      "category_id": 747,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-747",
+        "cat2-747"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-747",
+      "all_param": "cat2-747",
+      "description": "以女性视角为主，讲述不同时代背景下的探案、推理、灵异故事",
+      "label": "主分类"
+    },
+    {
+      "name": "西方奇幻",
+      "category_id": 1141,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-1141",
+        "cat2-1141"
+      ],
+      "male_param": "audience1-cat2-1141",
+      "female_param": "",
+      "all_param": "cat2-1141",
+      "description": "偏西方世界背景下，包含魔法斗气奥术等奇幻元素的小说",
+      "label": "主分类"
+    },
+    {
+      "name": "东方仙侠",
+      "category_id": 1140,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-1140",
+        "cat2-1140"
+      ],
+      "male_param": "audience1-cat2-1140",
+      "female_param": "",
+      "all_param": "cat2-1140",
+      "description": "偏东方世界背景下，包含修仙修道修真等仙侠元素的小说",
+      "label": "主分类"
+    },
+    {
+      "name": "古风世情",
+      "category_id": 1139,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1139",
+        "cat2-1139"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-1139",
+      "all_param": "cat2-1139",
+      "description": "女频历史、权谋以及原生土著的偏古色古香的古代言情小说",
+      "label": "主分类"
+    },
+    {
+      "name": "科幻末世",
+      "category_id": 8,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-8",
+        "audience1-cat2-8",
+        "cat2-8"
+      ],
+      "male_param": "audience1-cat2-8",
+      "female_param": "audience0-cat2-8",
+      "all_param": "cat2-8",
+      "description": "末世、丧尸、星际、机甲、未来科技等",
+      "label": "主分类"
+    },
+    {
+      "name": "男频衍生",
+      "category_id": 1016,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-1016",
+        "cat2-1016"
+      ],
+      "male_param": "audience1-cat2-1016",
+      "female_param": "",
+      "all_param": "cat2-1016",
+      "description": "影视剧男频同人小说",
+      "label": "主分类"
+    },
+    {
+      "name": "女频衍生",
+      "category_id": 1015,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1015",
+        "cat2-1015"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-1015",
+      "all_param": "cat2-1015",
+      "description": "影视剧或古籍女频同人小说",
+      "label": "主分类"
+    },
+    {
+      "name": "民国言情",
+      "category_id": 1017,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1017",
+        "cat2-1017"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-1017",
+      "all_param": "cat2-1017",
+      "description": "民国架空背景的爱恨纠葛的女频小说",
+      "label": "主分类"
+    },
+    {
+      "name": "都市高武",
+      "category_id": 1014,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-1014",
+        "cat2-1014"
+      ],
+      "male_param": "audience1-cat2-1014",
+      "female_param": "",
+      "all_param": "cat2-1014",
+      "description": "都市架空,全民拥有修炼体系、灵气复苏等",
+      "label": "主分类"
+    },
+    {
+      "name": "悬疑灵异",
+      "category_id": 751,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience0-cat2-751",
+        "audience1-cat2-751",
+        "cat2-751"
+      ],
+      "male_param": "audience1-cat2-751",
+      "female_param": "audience0-cat2-751",
+      "all_param": "cat2-751",
+      "description": "男频探案、悬疑、恐怖、风水奇术等",
+      "label": "主分类"
+    },
+    {
+      "name": "悬疑脑洞",
+      "category_id": 539,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-539",
+        "audience1-cat2-539",
+        "cat2-539"
+      ],
+      "male_param": "audience1-cat2-539",
+      "female_param": "audience0-cat2-539",
+      "all_param": "cat2-539",
+      "description": "脑洞向的悬疑灵异、破案探险类，以及诡异复苏、惊悚游戏、规则怪谈等带有创意的悬疑新类型",
+      "label": "主分类"
+    },
+    {
+      "name": "抗战谍战",
+      "category_id": 504,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience0-cat2-504",
+        "audience1-cat2-504",
+        "cat2-504"
+      ],
+      "male_param": "audience1-cat2-504",
+      "female_param": "audience0-cat2-504",
+      "all_param": "cat2-504",
+      "description": "抗战时期的军事战争和间谍情报的男频小说",
+      "label": "主分类"
+    },
+    {
+      "name": "青春甜宠",
+      "category_id": 749,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-749",
+        "cat2-749"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-749",
+      "all_param": "cat2-749",
+      "description": "校园题材，可甜可酸，好好学习",
+      "label": "主分类"
+    },
+    {
+      "name": "双男主",
+      "category_id": 275,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-275",
+        "cat2-275"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-275",
+      "all_param": "cat2-275",
+      "description": "向往美好，存在于同性之间的唯美爱情",
+      "label": "主分类"
+    },
+    {
+      "name": "古言脑洞",
+      "category_id": 253,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-253",
+        "cat2-253"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-253",
+      "all_param": "cat2-253",
+      "description": "含明显金手指,系统、读心术等的古言文",
+      "label": "主分类"
+    },
+    {
+      "name": "历史古代",
+      "category_id": 273,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience0-cat2-273",
+        "audience1-cat2-273",
+        "cat2-273"
+      ],
+      "male_param": "audience1-cat2-273",
+      "female_param": "audience0-cat2-273",
+      "all_param": "cat2-273",
+      "description": "以种田、朝堂、智谋、争霸、科举等为主要元素，行文严谨，兼顾历史真实与艺术创作规律的无金手指非系统历史文",
+      "label": "主分类"
+    },
+    {
+      "name": "历史脑洞",
+      "category_id": 272,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-272",
+        "cat2-272"
+      ],
+      "male_param": "audience1-cat2-272",
+      "female_param": "",
+      "all_param": "cat2-272",
+      "description": "脑洞向历史，一般有金手指",
+      "label": "主分类"
+    },
+    {
+      "name": "现言脑洞",
+      "category_id": 267,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-267",
+        "cat2-267"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-267",
+      "all_param": "cat2-267",
+      "description": "含有系统、读心术等非现实元素的现言文",
+      "label": "主分类"
+    },
+    {
+      "name": "都市种田",
+      "category_id": 263,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-263",
+        "cat2-263"
+      ],
+      "male_param": "audience1-cat2-263",
+      "female_param": "",
+      "all_param": "cat2-263",
+      "description": "重生年代文、职场商战文、种田建设等都市文",
+      "label": "主分类"
+    },
+    {
+      "name": "都市脑洞",
+      "category_id": 262,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-262",
+        "cat2-262"
+      ],
+      "male_param": "audience1-cat2-262",
+      "female_param": "",
+      "all_param": "cat2-262",
+      "description": "拥有金手指系统的男频都市脑洞奇想",
+      "label": "主分类"
+    },
+    {
+      "name": "都市日常",
+      "category_id": 261,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience0-cat2-261",
+        "audience1-cat2-261",
+        "cat2-261"
+      ],
+      "male_param": "audience1-cat2-261",
+      "female_param": "audience0-cat2-261",
+      "all_param": "cat2-261",
+      "description": "都市情感、现实生活等都市文",
+      "label": "主分类"
+    },
+    {
+      "name": "玄幻脑洞",
+      "category_id": 257,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-257",
+        "cat2-257"
+      ],
+      "male_param": "audience1-cat2-257",
+      "female_param": "",
+      "all_param": "cat2-257",
+      "description": "脑洞向玄幻",
+      "label": "主分类"
+    },
+    {
+      "name": "玄幻言情",
+      "category_id": 248,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-248",
+        "cat2-248"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-248",
+      "all_param": "cat2-248",
+      "description": "玄幻、丹药、萌宠、御兽、修真、修仙、仙侠、武侠、金手指等女强爽文",
+      "label": "主分类"
+    },
+    {
+      "name": "宫斗宅斗",
+      "category_id": 246,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-246",
+        "cat2-246"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-246",
+      "all_param": "cat2-246",
+      "description": "古代背景下包含医术等元素，女主在后宅宫闱中奋斗的小说",
+      "label": "主分类"
+    },
+    {
+      "name": "豪门总裁",
+      "category_id": 748,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-748",
+        "cat2-748"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-748",
+      "all_param": "cat2-748",
+      "description": "豪门言情，霸总、先婚后爱、打脸爽文、可甜可虐等",
+      "label": "主分类"
+    },
+    {
+      "name": "战神赘婿",
+      "category_id": 27,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-27",
+        "cat2-27"
+      ],
+      "male_param": "audience1-cat2-27",
+      "female_param": "",
+      "all_param": "cat2-27",
+      "description": "都市向战神，兵王文",
+      "label": "主分类"
+    },
+    {
+      "name": "动漫衍生",
+      "category_id": 718,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-718",
+        "audience1-cat2-718",
+        "cat2-718"
+      ],
+      "male_param": "audience1-cat2-718",
+      "female_param": "audience0-cat2-718",
+      "all_param": "cat2-718",
+      "description": "游戏、动漫等偏二次元向的同人作品",
+      "label": "主分类"
+    },
+    {
+      "name": "星光璀璨",
+      "category_id": 745,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-745",
+        "cat2-745"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-745",
+      "all_param": "cat2-745",
+      "description": "娱乐圈言情，明星、综艺、恋综、直播、音综等",
+      "label": "主分类"
+    },
+    {
+      "name": "游戏体育",
+      "category_id": 746,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-746",
+        "audience1-cat2-746",
+        "cat2-746"
+      ],
+      "male_param": "audience1-cat2-746",
+      "female_param": "audience0-cat2-746",
+      "all_param": "cat2-746",
+      "description": "网游、竞技、体育及穿入游戏或世界游戏化",
+      "label": "主分类"
+    },
+    {
+      "name": "职场婚恋",
+      "category_id": 750,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-750",
+        "cat2-750"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-750",
+      "all_param": "cat2-750",
+      "description": "职场文、婚姻生活、情感日常等，无金手指",
+      "label": "主分类"
+    },
+    {
+      "name": "双女主",
+      "category_id": 704,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-704",
+        "cat2-704"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-704",
+      "all_param": "cat2-704",
+      "description": "两个女性之间的爱情故事",
+      "label": "主分类"
+    },
+    {
+      "name": "传统玄幻",
+      "category_id": 258,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-258",
+        "cat2-258"
+      ],
+      "male_param": "audience1-cat2-258",
+      "female_param": "",
+      "all_param": "cat2-258",
+      "description": "废柴逆袭，强者重生等传统玄幻，高武世界，异世大陆文",
+      "label": "主分类"
+    },
+    {
+      "name": "都市修真",
+      "category_id": 124,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-124",
+        "cat2-124"
+      ],
+      "male_param": "audience1-cat2-124",
+      "female_param": "",
+      "all_param": "cat2-124",
+      "description": "以修真为力量体系的都市文",
+      "label": "主分类"
+    },
+    {
+      "name": "年代",
+      "category_id": 79,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-79",
+        "audience1-cat2-79",
+        "cat2-79"
+      ],
+      "male_param": "audience1-cat2-79",
+      "female_param": "audience0-cat2-79",
+      "all_param": "cat2-79",
+      "description": "穿越年代、重生年代、空间金手指、物资超市等现言年代文",
+      "label": "主分类"
+    },
+    {
+      "name": "种田",
+      "category_id": 23,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-23",
+        "cat2-23"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-23",
+      "all_param": "cat2-23",
+      "description": "种田、空间、灵泉、逃荒、远古蛮荒、经商、基建、科举、美食、渔业、家长里短、致富等古言文",
+      "label": "主分类"
+    },
+    {
+      "name": "快穿",
+      "category_id": 24,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-24",
+        "cat2-24"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-24",
+      "all_param": "cat2-24",
+      "description": "主角依次穿越多个小世界完成任务展开剧情",
+      "label": "主分类"
+    },
+    {
+      "name": "古言权谋",
+      "category_id": 1317,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-1317"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1317",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "悬疑恋爱",
+      "category_id": 1169,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-1169",
+        "cat0-1169"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-1169",
+      "all_param": "cat0-1169",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "纯爱",
+      "category_id": 1012,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-1012",
+        "cat0-1012"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-1012",
+      "all_param": "cat0-1012",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "衍生",
+      "category_id": 1079,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-1079",
+        "audience1-cat0-1079",
+        "cat0-1079"
+      ],
+      "male_param": "audience1-cat0-1079",
+      "female_param": "audience0-cat0-1079",
+      "all_param": "cat0-1079",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "仕途",
+      "category_id": 558,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-558"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-558",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "综影视",
+      "category_id": 1058,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-1058",
+        "audience1-cat0-1058",
+        "cat0-1058"
+      ],
+      "male_param": "audience1-cat0-1058",
+      "female_param": "audience0-cat0-1058",
+      "all_param": "cat0-1058",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "天灾",
+      "category_id": 658,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-658"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-658",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "第一人称",
+      "category_id": 871,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-871"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-871",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "赛博朋克",
+      "category_id": 873,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-873",
+        "audience1-cat0-873",
+        "cat0-873"
+      ],
+      "male_param": "audience1-cat0-873",
+      "female_param": "audience0-cat0-873",
+      "all_param": "cat0-873",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "第四天灾",
+      "category_id": 855,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-855"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-855",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "规则怪谈",
+      "category_id": 851,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-851"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-851",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "搞笑轻松",
+      "category_id": 778,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-778"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-778",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "古代",
+      "category_id": 758,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-758"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-758",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "悬疑",
+      "category_id": 10,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-10",
+        "audience1-cat0-10",
+        "cat0-10"
+      ],
+      "male_param": "audience1-cat0-10",
+      "female_param": "audience0-cat0-10",
+      "all_param": "cat0-10",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "克苏鲁",
+      "category_id": 705,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-705",
+        "cat0-705"
+      ],
+      "male_param": "audience1-cat0-705",
+      "female_param": "",
+      "all_param": "cat0-705",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "都市异能",
+      "category_id": 516,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-516",
+        "cat0-516"
+      ],
+      "male_param": "audience1-cat0-516",
+      "female_param": "",
+      "all_param": "cat0-516",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "末日求生",
+      "category_id": 515,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-515",
+        "cat0-515"
+      ],
+      "male_param": "audience1-cat0-515",
+      "female_param": "",
+      "all_param": "cat0-515",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "灵气复苏",
+      "category_id": 514,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-514",
+        "cat0-514"
+      ],
+      "male_param": "audience1-cat0-514",
+      "female_param": "",
+      "all_param": "cat0-514",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "高武世界",
+      "category_id": 513,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-513",
+        "cat0-513"
+      ],
+      "male_param": "audience1-cat0-513",
+      "female_param": "",
+      "all_param": "cat0-513",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "异世大陆",
+      "category_id": 512,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-512",
+        "cat0-512"
+      ],
+      "male_param": "audience1-cat0-512",
+      "female_param": "",
+      "all_param": "cat0-512",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "东方玄幻",
+      "category_id": 511,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-511",
+        "cat0-511"
+      ],
+      "male_param": "audience1-cat0-511",
+      "female_param": "",
+      "all_param": "cat0-511",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "谍战",
+      "category_id": 507,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-507",
+        "audience1-cat0-507",
+        "cat0-507"
+      ],
+      "male_param": "audience1-cat0-507",
+      "female_param": "audience0-cat0-507",
+      "all_param": "cat0-507",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "清朝",
+      "category_id": 503,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-503",
+        "cat0-503"
+      ],
+      "male_param": "audience1-cat0-503",
+      "female_param": "",
+      "all_param": "cat0-503",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "宋朝",
+      "category_id": 501,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-501",
+        "cat0-501"
+      ],
+      "male_param": "audience1-cat0-501",
+      "female_param": "",
+      "all_param": "cat0-501",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "断层",
+      "category_id": 500,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-500",
+        "cat0-500"
+      ],
+      "male_param": "audience1-cat0-500",
+      "female_param": "",
+      "all_param": "cat0-500",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "武将",
+      "category_id": 497,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-497",
+        "cat0-497"
+      ],
+      "male_param": "audience1-cat0-497",
+      "female_param": "",
+      "all_param": "cat0-497",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "国运",
+      "category_id": 496,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-496",
+        "cat0-496"
+      ],
+      "male_param": "audience1-cat0-496",
+      "female_param": "",
+      "all_param": "cat0-496",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "职场商战",
+      "category_id": 485,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-485",
+        "cat0-485"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-485",
+      "all_param": "cat0-485",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "虐恋情深",
+      "category_id": 481,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-481"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-481",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "日久生情",
+      "category_id": 474,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-474",
+        "cat0-474"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-474",
+      "all_param": "cat0-474",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "豪门世家",
+      "category_id": 473,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-473",
+        "cat0-473"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-473",
+      "all_param": "cat0-473",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "综漫",
+      "category_id": 465,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-465",
+        "audience1-cat0-465",
+        "cat0-465"
+      ],
+      "male_param": "audience1-cat0-465",
+      "female_param": "audience0-cat0-465",
+      "all_param": "cat0-465",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "异世穿越",
+      "category_id": 464,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-464",
+        "cat0-464"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-464",
+      "all_param": "cat0-464",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "独宠",
+      "category_id": 460,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-460",
+        "cat0-460"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-460",
+      "all_param": "cat0-460",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "开局",
+      "category_id": 453,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-453",
+        "cat0-453"
+      ],
+      "male_param": "audience1-cat0-453",
+      "female_param": "",
+      "all_param": "cat0-453",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "架空",
+      "category_id": 452,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-452",
+        "cat0-452"
+      ],
+      "male_param": "audience1-cat0-452",
+      "female_param": "",
+      "all_param": "cat0-452",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "奇幻仙侠",
+      "category_id": 259,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-259",
+        "cat0-259"
+      ],
+      "male_param": "audience1-cat0-259",
+      "female_param": "",
+      "all_param": "cat0-259",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "都市",
+      "category_id": 1,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-1",
+        "cat0-1"
+      ],
+      "male_param": "audience1-cat0-1",
+      "female_param": "",
+      "all_param": "cat0-1",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "现代言情",
+      "category_id": 3,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-3",
+        "cat0-3"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-3",
+      "all_param": "cat0-3",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "古代言情",
+      "category_id": 5,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-5",
+        "cat0-5"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-5",
+      "all_param": "cat0-5",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "玄幻",
+      "category_id": 7,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-7",
+        "cat0-7"
+      ],
+      "male_param": "audience1-cat0-7",
+      "female_param": "",
+      "all_param": "cat0-7",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "历史",
+      "category_id": 12,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-12",
+        "cat0-12"
+      ],
+      "male_param": "audience1-cat0-12",
+      "female_param": "",
+      "all_param": "cat0-12",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "体育",
+      "category_id": 15,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat0-15",
+        "cat0-15"
+      ],
+      "male_param": "audience1-cat0-15",
+      "female_param": "",
+      "all_param": "cat0-15",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "武侠",
+      "category_id": 16,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-16",
+        "audience1-cat0-16",
+        "cat0-16"
+      ],
+      "male_param": "audience1-cat0-16",
+      "female_param": "audience0-cat0-16",
+      "all_param": "cat0-16",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "幻想言情",
+      "category_id": 32,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-32",
+        "cat0-32"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-32",
+      "all_param": "cat0-32",
+      "description": "",
+      "label": "主题"
+    },
+    {
+      "name": "位尊权重",
+      "category_id": 1456,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-1456"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1456",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "总裁",
+      "category_id": 29,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-29",
+        "cat1-29"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-29",
+      "all_param": "cat1-29",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "多女主",
+      "category_id": 91,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-91",
+        "cat1-91"
+      ],
+      "male_param": "audience1-cat1-91",
+      "female_param": "",
+      "all_param": "cat1-91",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "赘婿",
+      "category_id": 25,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-25",
+        "cat1-25"
+      ],
+      "male_param": "audience1-cat1-25",
+      "female_param": "",
+      "all_param": "cat1-25",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "忠犬",
+      "category_id": 865,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-865"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-865",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "全能",
+      "category_id": 856,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-856"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-856",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "白切黑",
+      "category_id": 853,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-853"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-853",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "双学霸",
+      "category_id": 849,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-849"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-849",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "作精",
+      "category_id": 521,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-521",
+        "cat1-521"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-521",
+      "all_param": "cat1-521",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "大佬",
+      "category_id": 520,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-520",
+        "audience1-cat1-520",
+        "cat1-520"
+      ],
+      "male_param": "audience1-cat1-520",
+      "female_param": "audience0-cat1-520",
+      "all_param": "cat1-520",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "大小姐",
+      "category_id": 519,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-519",
+        "audience1-cat1-519",
+        "cat1-519"
+      ],
+      "male_param": "audience1-cat1-519",
+      "female_param": "audience0-cat1-519",
+      "all_param": "cat1-519",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "特工",
+      "category_id": 518,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-518",
+        "cat1-518"
+      ],
+      "male_param": "audience1-cat1-518",
+      "female_param": "",
+      "all_param": "cat1-518",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "游戏主播",
+      "category_id": 509,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-509",
+        "audience1-cat1-509",
+        "cat1-509"
+      ],
+      "male_param": "audience1-cat1-509",
+      "female_param": "audience0-cat1-509",
+      "all_param": "cat1-509",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "神探",
+      "category_id": 506,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-506",
+        "audience1-cat1-506",
+        "cat1-506"
+      ],
+      "male_param": "audience1-cat1-506",
+      "female_param": "audience0-cat1-506",
+      "all_param": "cat1-506",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "宫廷侯爵",
+      "category_id": 502,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-502",
+        "cat1-502"
+      ],
+      "male_param": "audience1-cat1-502",
+      "female_param": "",
+      "all_param": "cat1-502",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "皇帝",
+      "category_id": 498,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-498",
+        "cat1-498"
+      ],
+      "male_param": "audience1-cat1-498",
+      "female_param": "",
+      "all_param": "cat1-498",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "将军",
+      "category_id": 492,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-492",
+        "cat1-492"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-492",
+      "all_param": "cat1-492",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "毒医",
+      "category_id": 491,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-491",
+        "cat1-491"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-491",
+      "all_param": "cat1-491",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "厨娘",
+      "category_id": 490,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-490",
+        "cat1-490"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-490",
+      "all_param": "cat1-490",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "律师",
+      "category_id": 488,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-488",
+        "cat1-488"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-488",
+      "all_param": "cat1-488",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "医生",
+      "category_id": 487,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-487",
+        "audience1-cat1-487",
+        "cat1-487"
+      ],
+      "male_param": "audience1-cat1-487",
+      "female_param": "audience0-cat1-487",
+      "all_param": "cat1-487",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "明星",
+      "category_id": 486,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-486",
+        "cat1-486"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-486",
+      "all_param": "cat1-486",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "替身",
+      "category_id": 470,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-470",
+        "cat1-470"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-470",
+      "all_param": "cat1-470",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "双面",
+      "category_id": 469,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-469",
+        "cat1-469"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-469",
+      "all_param": "cat1-469",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "冰山",
+      "category_id": 468,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-468",
+        "cat1-468"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-468",
+      "all_param": "cat1-468",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "古灵精怪",
+      "category_id": 459,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-459",
+        "cat1-459"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-459",
+      "all_param": "cat1-459",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "天作之合",
+      "category_id": 455,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-455",
+        "cat1-455"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-455",
+      "all_param": "cat1-455",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "可盐可甜",
+      "category_id": 454,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-454",
+        "cat1-454"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-454",
+      "all_param": "cat1-454",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "无CP",
+      "category_id": 392,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-392",
+        "cat1-392"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-392",
+      "all_param": "cat1-392",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "单女主",
+      "category_id": 389,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-389",
+        "cat1-389"
+      ],
+      "male_param": "audience1-cat1-389",
+      "female_param": "",
+      "all_param": "cat1-389",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "校花",
+      "category_id": 385,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-385",
+        "cat1-385"
+      ],
+      "male_param": "audience1-cat1-385",
+      "female_param": "",
+      "all_param": "cat1-385",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "无女主",
+      "category_id": 391,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-391",
+        "cat1-391"
+      ],
+      "male_param": "audience1-cat1-391",
+      "female_param": "",
+      "all_param": "cat1-391",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "病娇",
+      "category_id": 380,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-380",
+        "cat1-380"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-380",
+      "all_param": "cat1-380",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "女帝",
+      "category_id": 378,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-378",
+        "cat1-378"
+      ],
+      "male_param": "audience1-cat1-378",
+      "female_param": "",
+      "all_param": "cat1-378",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "特种兵",
+      "category_id": 375,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-375",
+        "cat1-375"
+      ],
+      "male_param": "audience1-cat1-375",
+      "female_param": "",
+      "all_param": "cat1-375",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "反派",
+      "category_id": 369,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-369",
+        "audience1-cat1-369",
+        "cat1-369"
+      ],
+      "male_param": "audience1-cat1-369",
+      "female_param": "audience0-cat1-369",
+      "all_param": "cat1-369",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "萌宝",
+      "category_id": 28,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-28",
+        "cat1-28"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-28",
+      "all_param": "cat1-28",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "神医",
+      "category_id": 26,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-26",
+        "cat1-26"
+      ],
+      "male_param": "audience1-cat1-26",
+      "female_param": "",
+      "all_param": "cat1-26",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "宠妻",
+      "category_id": 30,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-30",
+        "cat1-30"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-30",
+      "all_param": "cat1-30",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "奶爸",
+      "category_id": 42,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat1-42",
+        "cat1-42"
+      ],
+      "male_param": "audience1-cat1-42",
+      "female_param": "",
+      "all_param": "cat1-42",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "学霸",
+      "category_id": 82,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-82",
+        "audience1-cat1-82",
+        "cat1-82"
+      ],
+      "male_param": "audience1-cat1-82",
+      "female_param": "audience0-cat1-82",
+      "all_param": "cat1-82",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "公主",
+      "category_id": 83,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-83",
+        "cat1-83"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-83",
+      "all_param": "cat1-83",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "皇后",
+      "category_id": 84,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-84",
+        "cat1-84"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-84",
+      "all_param": "cat1-84",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "王妃",
+      "category_id": 85,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-85",
+        "cat1-85"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-85",
+      "all_param": "cat1-85",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "女强",
+      "category_id": 86,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-86",
+        "cat1-86"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-86",
+      "all_param": "cat1-86",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "皇叔",
+      "category_id": 87,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-87",
+        "cat1-87"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-87",
+      "all_param": "cat1-87",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "嫡女",
+      "category_id": 88,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-88",
+        "cat1-88"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-88",
+      "all_param": "cat1-88",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "精灵",
+      "category_id": 89,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-89",
+        "cat1-89"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-89",
+      "all_param": "cat1-89",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "天才",
+      "category_id": 90,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-90",
+        "audience1-cat1-90",
+        "cat1-90"
+      ],
+      "male_param": "audience1-cat1-90",
+      "female_param": "audience0-cat1-90",
+      "all_param": "cat1-90",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "腹黑",
+      "category_id": 92,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-92",
+        "audience1-cat1-92",
+        "cat1-92"
+      ],
+      "male_param": "audience1-cat1-92",
+      "female_param": "audience0-cat1-92",
+      "all_param": "cat1-92",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "扮猪吃虎",
+      "category_id": 93,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-93",
+        "audience1-cat1-93",
+        "cat1-93"
+      ],
+      "male_param": "audience1-cat1-93",
+      "female_param": "audience0-cat1-93",
+      "all_param": "cat1-93",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "团宠",
+      "category_id": 94,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat1-94",
+        "cat1-94"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat1-94",
+      "all_param": "cat1-94",
+      "description": "",
+      "label": "角色"
+    },
+    {
+      "name": "都市江湖",
+      "category_id": 1460,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-1460"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1460",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "男二上位",
+      "category_id": 1457,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-1457"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1457",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "代嫁代娶",
+      "category_id": 1458,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-1458"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1458",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "攻略反派",
+      "category_id": 1459,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-1459"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1459",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "风水秘术",
+      "category_id": 1455,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-1455"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-1455",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "斩神衍生",
+      "category_id": 1062,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1062",
+        "audience1-cat2-1062",
+        "cat2-1062"
+      ],
+      "male_param": "audience1-cat2-1062",
+      "female_param": "audience0-cat2-1062",
+      "all_param": "cat2-1062",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "十日衍生",
+      "category_id": 1060,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1060",
+        "audience1-cat2-1060",
+        "cat2-1060"
+      ],
+      "male_param": "audience1-cat2-1060",
+      "female_param": "audience0-cat2-1060",
+      "all_param": "cat2-1060",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "西游衍生",
+      "category_id": 373,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-373",
+        "audience1-cat2-373",
+        "cat2-373"
+      ],
+      "male_param": "audience1-cat2-373",
+      "female_param": "audience0-cat2-373",
+      "all_param": "cat2-373",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "公版衍生",
+      "category_id": 1037,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1037",
+        "audience1-cat2-1037",
+        "cat2-1037"
+      ],
+      "male_param": "audience1-cat2-1037",
+      "female_param": "audience0-cat2-1037",
+      "all_param": "cat2-1037",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "红楼衍生",
+      "category_id": 1036,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1036",
+        "audience1-cat2-1036",
+        "cat2-1036"
+      ],
+      "male_param": "audience1-cat2-1036",
+      "female_param": "audience0-cat2-1036",
+      "all_param": "cat2-1036",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "甄嬛衍生",
+      "category_id": 1035,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1035",
+        "audience1-cat2-1035",
+        "cat2-1035"
+      ],
+      "male_param": "audience1-cat2-1035",
+      "female_param": "audience0-cat2-1035",
+      "all_param": "cat2-1035",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "如懿衍生",
+      "category_id": 1034,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-1034",
+        "audience1-cat2-1034",
+        "cat2-1034"
+      ],
+      "male_param": "audience1-cat2-1034",
+      "female_param": "audience0-cat2-1034",
+      "all_param": "cat2-1034",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "惊悚游戏",
+      "category_id": 537,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-537"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-537",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "追夫",
+      "category_id": 872,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-872",
+        "cat2-872"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-872",
+      "all_param": "cat2-872",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "卡牌",
+      "category_id": 874,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-874"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-874",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "山海经",
+      "category_id": 875,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-875"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-875",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "胎穿",
+      "category_id": 876,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-876"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-876",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "捉鬼",
+      "category_id": 867,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-867"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-867",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "剑修",
+      "category_id": 868,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-868"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-868",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "废土",
+      "category_id": 869,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-869"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-869",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "相互救赎",
+      "category_id": 860,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-860"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-860",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "宠夫",
+      "category_id": 861,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-861"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-861",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "副本",
+      "category_id": 864,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-864"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-864",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "黑科技",
+      "category_id": 854,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-854"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-854",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "无脑爽",
+      "category_id": 850,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-850"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-850",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "魂穿",
+      "category_id": 852,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-852"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-852",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "高手下山",
+      "category_id": 845,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-845"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-845",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "黑化",
+      "category_id": 846,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-846"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-846",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "养崽",
+      "category_id": 847,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-847"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-847",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "年龄差",
+      "category_id": 848,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-848"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-848",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "迪化",
+      "category_id": 843,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-843"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-843",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "真假千金",
+      "category_id": 844,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-844"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-844",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "久别重逢",
+      "category_id": 839,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-839"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-839",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "发家致富",
+      "category_id": 840,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-840"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-840",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "无后宫",
+      "category_id": 838,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-838"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-838",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "养成",
+      "category_id": 835,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-835"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-835",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "互宠",
+      "category_id": 836,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-836"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-836",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "争霸",
+      "category_id": 837,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-837"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-837",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "1v1",
+      "category_id": 834,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-834"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-834",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "升级流",
+      "category_id": 830,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "cat0-830"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-830",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "灵魂互换",
+      "category_id": 831,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-831"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-831",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "科举",
+      "category_id": 832,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-832"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-832",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "年下",
+      "category_id": 829,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-829"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-829",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "婚恋",
+      "category_id": 34,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-34"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-34",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "封神",
+      "category_id": 731,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "cat0-731"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-731",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "四合院",
+      "category_id": 495,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-495",
+        "audience1-cat2-495",
+        "cat2-495"
+      ],
+      "male_param": "audience1-cat2-495",
+      "female_param": "audience0-cat2-495",
+      "all_param": "cat2-495",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "电竞",
+      "category_id": 508,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-508",
+        "audience1-cat2-508",
+        "cat2-508"
+      ],
+      "male_param": "audience1-cat2-508",
+      "female_param": "audience0-cat2-508",
+      "all_param": "cat2-508",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "双重生",
+      "category_id": 524,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-524",
+        "audience1-cat2-524",
+        "cat2-524"
+      ],
+      "male_param": "audience1-cat2-524",
+      "female_param": "audience0-cat2-524",
+      "all_param": "cat2-524",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "前世今生",
+      "category_id": 523,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-523",
+        "cat2-523"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-523",
+      "all_param": "cat2-523",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "双洁",
+      "category_id": 702,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-702"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-702",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "追妻火葬场",
+      "category_id": 616,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-616"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-616",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "乡村",
+      "category_id": 11,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-11",
+        "audience1-cat2-11",
+        "cat2-11"
+      ],
+      "male_param": "audience1-cat2-11",
+      "female_param": "audience0-cat2-11",
+      "all_param": "cat2-11",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "逃荒",
+      "category_id": 557,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-557",
+        "cat2-557"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-557",
+      "all_param": "cat2-557",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "同人",
+      "category_id": 538,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-538",
+        "audience1-cat2-538",
+        "cat2-538"
+      ],
+      "male_param": "audience1-cat2-538",
+      "female_param": "audience0-cat2-538",
+      "all_param": "cat2-538",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "打脸",
+      "category_id": 522,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-522",
+        "audience1-cat2-522",
+        "cat2-522"
+      ],
+      "male_param": "audience1-cat2-522",
+      "female_param": "audience0-cat2-522",
+      "all_param": "cat2-522",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "破案",
+      "category_id": 505,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-505",
+        "audience1-cat2-505",
+        "cat2-505"
+      ],
+      "male_param": "audience1-cat2-505",
+      "female_param": "audience0-cat2-505",
+      "all_param": "cat2-505",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "囤物资",
+      "category_id": 494,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-494",
+        "audience1-cat2-494",
+        "cat2-494"
+      ],
+      "male_param": "audience1-cat2-494",
+      "female_param": "audience0-cat2-494",
+      "all_param": "cat2-494",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "钓鱼",
+      "category_id": 493,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-493",
+        "audience1-cat2-493",
+        "cat2-493"
+      ],
+      "male_param": "audience1-cat2-493",
+      "female_param": "audience0-cat2-493",
+      "all_param": "cat2-493",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "HE",
+      "category_id": 484,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-484",
+        "cat2-484"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-484",
+      "all_param": "cat2-484",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "相爱相杀",
+      "category_id": 483,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-483",
+        "cat2-483"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-483",
+      "all_param": "cat2-483",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "暗恋",
+      "category_id": 482,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-482",
+        "cat2-482"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-482",
+      "all_param": "cat2-482",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "逃婚",
+      "category_id": 480,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-480",
+        "cat2-480"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-480",
+      "all_param": "cat2-480",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "带球跑",
+      "category_id": 479,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-479",
+        "cat2-479"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-479",
+      "all_param": "cat2-479",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "强强",
+      "category_id": 478,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-478",
+        "cat2-478"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-478",
+      "all_param": "cat2-478",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "一见钟情",
+      "category_id": 477,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat0-477",
+        "cat2-477"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat0-477",
+      "all_param": "cat2-477",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "双向奔赴",
+      "category_id": 476,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-476",
+        "cat2-476"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-476",
+      "all_param": "cat2-476",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "破镜重圆",
+      "category_id": 475,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-475",
+        "cat2-475"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-475",
+      "all_param": "cat2-475",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "契约婚姻",
+      "category_id": 471,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-471",
+        "cat2-471"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-471",
+      "all_param": "cat2-471",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "隐婚",
+      "category_id": 467,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-467",
+        "cat2-467"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-467",
+      "all_param": "cat2-467",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "闪婚",
+      "category_id": 466,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-466",
+        "cat2-466"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-466",
+      "all_param": "cat2-466",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "今穿古",
+      "category_id": 463,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-463",
+        "cat2-463"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-463",
+      "all_param": "cat2-463",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "古穿今",
+      "category_id": 462,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-462",
+        "cat2-462"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-462",
+      "all_param": "cat2-462",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "群穿",
+      "category_id": 461,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-461",
+        "cat2-461"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-461",
+      "all_param": "cat2-461",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "护短",
+      "category_id": 458,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-458",
+        "cat2-458"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-458",
+      "all_param": "cat2-458",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "虐渣",
+      "category_id": 457,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-457",
+        "cat2-457"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-457",
+      "all_param": "cat2-457",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "情有独钟",
+      "category_id": 456,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-456",
+        "cat2-456"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-456",
+      "all_param": "cat2-456",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "马甲",
+      "category_id": 266,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-266",
+        "audience1-cat2-266",
+        "cat2-266"
+      ],
+      "male_param": "audience1-cat2-266",
+      "female_param": "audience0-cat2-266",
+      "all_param": "cat2-266",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "先婚后爱",
+      "category_id": 265,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "cat0-265"
+      ],
+      "male_param": "",
+      "female_param": "",
+      "all_param": "cat0-265",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "医术",
+      "category_id": 247,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-247",
+        "cat2-247"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-247",
+      "all_param": "cat2-247",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "网游",
+      "category_id": 372,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-372",
+        "cat2-372"
+      ],
+      "male_param": "audience1-cat2-372",
+      "female_param": "",
+      "all_param": "cat2-372",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "奥特同人",
+      "category_id": 367,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-367",
+        "cat2-367"
+      ],
+      "male_param": "audience1-cat2-367",
+      "female_param": "",
+      "all_param": "cat2-367",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "求生",
+      "category_id": 379,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-379",
+        "cat2-379"
+      ],
+      "male_param": "audience1-cat2-379",
+      "female_param": "",
+      "all_param": "cat2-379",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "女扮男装",
+      "category_id": 388,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-388",
+        "cat2-388"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-388",
+      "all_param": "cat2-388",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "青梅竹马",
+      "category_id": 387,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-387",
+        "cat2-387"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-387",
+      "all_param": "cat2-387",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "无敌",
+      "category_id": 384,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-384",
+        "audience1-cat2-384",
+        "cat2-384"
+      ],
+      "male_param": "audience1-cat2-384",
+      "female_param": "audience0-cat2-384",
+      "all_param": "cat2-384",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "民国",
+      "category_id": 390,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-390",
+        "cat2-390"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-390",
+      "all_param": "cat2-390",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "九叔",
+      "category_id": 383,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-383",
+        "cat2-383"
+      ],
+      "male_param": "audience1-cat2-383",
+      "female_param": "",
+      "all_param": "cat2-383",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "穿书",
+      "category_id": 382,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-382",
+        "audience1-cat2-382",
+        "cat2-382"
+      ],
+      "male_param": "audience1-cat2-382",
+      "female_param": "audience0-cat2-382",
+      "all_param": "cat2-382",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "聊天群",
+      "category_id": 381,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-381",
+        "cat2-381"
+      ],
+      "male_param": "audience1-cat2-381",
+      "female_param": "",
+      "all_param": "cat2-381",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "大秦",
+      "category_id": 377,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-377",
+        "cat2-377"
+      ],
+      "male_param": "audience1-cat2-377",
+      "female_param": "",
+      "all_param": "cat2-377",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "龙珠",
+      "category_id": 376,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-376",
+        "cat2-376"
+      ],
+      "male_param": "audience1-cat2-376",
+      "female_param": "",
+      "all_param": "cat2-376",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "漫威",
+      "category_id": 374,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-374",
+        "cat2-374"
+      ],
+      "male_param": "audience1-cat2-374",
+      "female_param": "",
+      "all_param": "cat2-374",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "神奇宝贝",
+      "category_id": 371,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-371",
+        "cat2-371"
+      ],
+      "male_param": "audience1-cat2-371",
+      "female_param": "",
+      "all_param": "cat2-371",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "海贼",
+      "category_id": 370,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-370",
+        "cat2-370"
+      ],
+      "male_param": "audience1-cat2-370",
+      "female_param": "",
+      "all_param": "cat2-370",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "火影",
+      "category_id": 368,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-368",
+        "cat2-368"
+      ],
+      "male_param": "audience1-cat2-368",
+      "female_param": "",
+      "all_param": "cat2-368",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "职场",
+      "category_id": 127,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-127",
+        "audience1-cat2-127",
+        "cat2-127"
+      ],
+      "male_param": "audience1-cat2-127",
+      "female_param": "audience0-cat2-127",
+      "all_param": "cat2-127",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "明朝",
+      "category_id": 126,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-126",
+        "cat2-126"
+      ],
+      "male_param": "audience1-cat2-126",
+      "female_param": "",
+      "all_param": "cat2-126",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "家庭",
+      "category_id": 125,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-125",
+        "audience1-cat2-125",
+        "cat2-125"
+      ],
+      "male_param": "audience1-cat2-125",
+      "female_param": "audience0-cat2-125",
+      "all_param": "cat2-125",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "三国",
+      "category_id": 67,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-67",
+        "cat2-67"
+      ],
+      "male_param": "audience1-cat2-67",
+      "female_param": "",
+      "all_param": "cat2-67",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "末世",
+      "category_id": 68,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-68",
+        "audience1-cat2-68",
+        "cat2-68"
+      ],
+      "male_param": "audience1-cat2-68",
+      "female_param": "audience0-cat2-68",
+      "all_param": "cat2-68",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "直播",
+      "category_id": 69,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-69",
+        "audience1-cat2-69",
+        "cat2-69"
+      ],
+      "male_param": "audience1-cat2-69",
+      "female_param": "audience0-cat2-69",
+      "all_param": "cat2-69",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "无限流",
+      "category_id": 70,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-70",
+        "audience1-cat2-70",
+        "cat2-70"
+      ],
+      "male_param": "audience1-cat2-70",
+      "female_param": "audience0-cat2-70",
+      "all_param": "cat2-70",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "诸天万界",
+      "category_id": 71,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-71",
+        "cat2-71"
+      ],
+      "male_param": "audience1-cat2-71",
+      "female_param": "",
+      "all_param": "cat2-71",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "兽世",
+      "category_id": 72,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-72",
+        "cat2-72"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-72",
+      "all_param": "cat2-72",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "大唐",
+      "category_id": 73,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-73",
+        "cat2-73"
+      ],
+      "male_param": "audience1-cat2-73",
+      "female_param": "",
+      "all_param": "cat2-73",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "宠物",
+      "category_id": 74,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-74",
+        "cat2-74"
+      ],
+      "male_param": "audience1-cat2-74",
+      "female_param": "",
+      "all_param": "cat2-74",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "外卖",
+      "category_id": 75,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-75",
+        "cat2-75"
+      ],
+      "male_param": "audience1-cat2-75",
+      "female_param": "",
+      "all_param": "cat2-75",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "清穿",
+      "category_id": 76,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-76",
+        "cat2-76"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-76",
+      "all_param": "cat2-76",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "星际",
+      "category_id": 77,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-77",
+        "audience1-cat2-77",
+        "cat2-77"
+      ],
+      "male_param": "audience1-cat2-77",
+      "female_param": "audience0-cat2-77",
+      "all_param": "cat2-77",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "美食",
+      "category_id": 78,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-78",
+        "audience1-cat2-78",
+        "cat2-78"
+      ],
+      "male_param": "audience1-cat2-78",
+      "female_param": "audience0-cat2-78",
+      "all_param": "cat2-78",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "剑道",
+      "category_id": 80,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-80",
+        "cat2-80"
+      ],
+      "male_param": "audience1-cat2-80",
+      "female_param": "",
+      "all_param": "cat2-80",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "盗墓",
+      "category_id": 81,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-81",
+        "audience1-cat2-81",
+        "cat2-81"
+      ],
+      "male_param": "audience1-cat2-81",
+      "female_param": "audience0-cat2-81",
+      "all_param": "cat2-81",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "虐文",
+      "category_id": 95,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-95",
+        "cat2-95"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-95",
+      "all_param": "cat2-95",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "甜宠",
+      "category_id": 96,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-96",
+        "cat2-96"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-96",
+      "all_param": "cat2-96",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "灵异",
+      "category_id": 100,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-100",
+        "audience1-cat2-100",
+        "cat2-100"
+      ],
+      "male_param": "audience1-cat2-100",
+      "female_param": "audience0-cat2-100",
+      "all_param": "cat2-100",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "校园",
+      "category_id": 4,
+      "genders": [
+        -1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-4",
+        "cat2-4"
+      ],
+      "male_param": "",
+      "female_param": "audience0-cat2-4",
+      "all_param": "cat2-4",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "鉴宝",
+      "category_id": 17,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-17",
+        "cat2-17"
+      ],
+      "male_param": "audience1-cat2-17",
+      "female_param": "",
+      "all_param": "cat2-17",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "系统",
+      "category_id": 19,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-19",
+        "audience1-cat2-19",
+        "cat2-19"
+      ],
+      "male_param": "audience1-cat2-19",
+      "female_param": "audience0-cat2-19",
+      "all_param": "cat2-19",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "神豪",
+      "category_id": 20,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-20",
+        "cat2-20"
+      ],
+      "male_param": "audience1-cat2-20",
+      "female_param": "",
+      "all_param": "cat2-20",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "重生",
+      "category_id": 36,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-36",
+        "audience1-cat2-36",
+        "cat2-36"
+      ],
+      "male_param": "audience1-cat2-36",
+      "female_param": "audience0-cat2-36",
+      "all_param": "cat2-36",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "穿越",
+      "category_id": 37,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-37",
+        "audience1-cat2-37",
+        "cat2-37"
+      ],
+      "male_param": "audience1-cat2-37",
+      "female_param": "audience0-cat2-37",
+      "all_param": "cat2-37",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "二次元",
+      "category_id": 39,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-39",
+        "audience1-cat2-39",
+        "cat2-39"
+      ],
+      "male_param": "audience1-cat2-39",
+      "female_param": "audience0-cat2-39",
+      "all_param": "cat2-39",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "海岛",
+      "category_id": 40,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-40",
+        "cat2-40"
+      ],
+      "male_param": "audience1-cat2-40",
+      "female_param": "",
+      "all_param": "cat2-40",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "娱乐圈",
+      "category_id": 43,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-43",
+        "audience1-cat2-43",
+        "cat2-43"
+      ],
+      "male_param": "audience1-cat2-43",
+      "female_param": "audience0-cat2-43",
+      "all_param": "cat2-43",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "空间",
+      "category_id": 44,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-44",
+        "audience1-cat2-44",
+        "cat2-44"
+      ],
+      "male_param": "audience1-cat2-44",
+      "female_param": "audience0-cat2-44",
+      "all_param": "cat2-44",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "推理",
+      "category_id": 61,
+      "genders": [
+        -1,
+        1,
+        2
+      ],
+      "raw_params": [
+        "audience0-cat2-61",
+        "audience1-cat2-61",
+        "cat2-61"
+      ],
+      "male_param": "audience1-cat2-61",
+      "female_param": "audience0-cat2-61",
+      "all_param": "cat2-61",
+      "description": "",
+      "label": "情节"
+    },
+    {
+      "name": "洪荒",
+      "category_id": 66,
+      "genders": [
+        -1,
+        1
+      ],
+      "raw_params": [
+        "audience1-cat2-66",
+        "cat2-66"
+      ],
+      "male_param": "audience1-cat2-66",
+      "female_param": "",
+      "all_param": "cat2-66",
+      "description": "",
+      "label": "情节"
+    }
+  ]
+}

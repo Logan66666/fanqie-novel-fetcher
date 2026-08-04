@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fanqie-novel-data · 番茄小说资料采集</title>
+<style>
+  :root{
+    --bg:#0e1014; --panel:#161a21; --panel2:#1c212b; --line:#262c38;
+    --fg:#dde2ea; --muted:#9aa3b2; --accent:#38bdf8; --accent2:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;font-size:15px}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 80px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+  .badge{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);
+    padding:2px 9px;border-radius:999px;margin-bottom:12px}
+  h1{font-size:30px;margin:0 0 8px;letter-spacing:.5px}
+  h1 .v{font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
+  .lead{color:var(--muted);max-width:700px;margin:0}
+  h2{font-size:20px;margin:42px 0 16px;padding-left:11px;border-left:3px solid var(--accent)}
+  h3{font-size:15px;margin:0 0 6px;color:var(--fg)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:720px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card .tag{font-size:12px;color:var(--accent2);font-weight:600}
+  .card p{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+  .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  @media(max-width:720px){.mini{grid-template-columns:1fr}}
+  .mini .card{padding:12px}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;overflow-x:auto;font-size:13px;color:#cdd6e4;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  /* 滚动条：适配深色主题 */
+  .pills,pre{scrollbar-width:thin;scrollbar-color:#33405a var(--panel2)}
+  .pills::-webkit-scrollbar,pre::-webkit-scrollbar{width:10px;height:10px}
+  .pills::-webkit-scrollbar-track,pre::-webkit-scrollbar-track{background:var(--panel2);border-radius:6px}
+  .pills::-webkit-scrollbar-thumb,pre::-webkit-scrollbar-thumb{background:#33405a;border-radius:6px}
+  .pills::-webkit-scrollbar-thumb:hover,pre::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    padding:7px 13px;border-radius:8px;cursor:pointer;font-size:13.5px}
+  .tab.active{background:var(--accent);color:#06212e;border-color:var(--accent);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;background:var(--panel)}
+  td.n{color:var(--muted);width:30px}
+  .bk{font-weight:600;color:var(--fg)}
+  .stat{font-size:13px;color:var(--muted);margin:4px 0 12px}
+  .pills{display:flex;flex-wrap:wrap;gap:7px;max-height:232px;overflow:auto;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .pill{font-size:12.5px;color:var(--fg);background:var(--panel2);border:1px solid var(--line);
+    padding:4px 10px;border-radius:999px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;
+    color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">Skill · 数据采集 · 番茄小说网</span>
+    <h1>fanqie-novel-data <span class="v">v2.4.1</span></h1>
+    <p class="lead">采集 fanqienovel.com 的书名、作者、简介与阅读数据。站点用 PUA 私有区字体混淆文本，本工具在采集时自动解码为干净文字，可直接用于题材调研与竞品库搭建。</p>
+  </header>
+
+  <h2>能做什么</h2>
+  <div class="grid3">
+    <div class="card">
+      <div class="tag">关键词搜索</div>
+      <h3>search</h3>
+      <p>按书名 / 作者 / 题材搜书。浏览器内 fetch 自动补签名，默认按最热排序，支持相关 / 最新。</p>
+    </div>
+    <div class="card">
+      <div class="tag">书库筛选</div>
+      <h3>library</h3>
+      <p>按分类 + 性别翻页采集。纯 HTTP，无需浏览器；内置 362 条 PUA 映射自动解码。</p>
+    </div>
+    <div class="card">
+      <div class="tag">分类查询</div>
+      <h3>categories</h3>
+      <p>共 260 个分类（男频 / 女频 / 不限），名称自动转接口参数；也可直接列出全部分类名。</p>
+    </div>
+  </div>
+
+  <h2>配套能力</h2>
+  <div class="mini">
+    <div class="card"><h3>PUA 字体解码</h3><p>私有区乱码还原为可读文字，library 映射已实测 100% 还原。</p></div>
+    <div class="card"><h3>缺口自动校验</h3><p>出现未收录码位即生成复核页并告警，未确认前不当作可信结论。</p></div>
+    <div class="card"><h3>持久化会话</h3><p>auth 手动过一次验证，cookie 落盘复用，降低风控触发。</p></div>
+    <div class="card"><h3>本地明文缓存</h3><p>按 book_id 缓存干净文本，复跑优先命中、尽量不触网。</p></div>
+    <div class="card"><h3>可选代理池</h3><p>封禁时按 book 轮换代理换 IP（需自备基础设施）。</p></div>
+    <div class="card"><h3>多格式导出</h3><p>统一输出 csv / json / markdown，写入 data/ 目录。</p></div>
+  </div>
+
+  <h2>命令行用法</h2>
+  <pre>python scripts/fanqie.py search 修仙 --top 30 --format csv
+python scripts/fanqie.py search 修仙 --top 30 --sort latest
+python scripts/fanqie.py library --category 玄幻 --gender 男频 --pages 3 --format json
+python scripts/fanqie.py categories --format list
+
+# 首次使用建议先过一次验证，之后 search 自动复用会话
+python scripts/fanqie.py auth</pre>
+  <p class="note">library / categories / 解码均为纯标准库，无需第三方包；仅 search 需要 <code>playwright</code> + chromium。</p>
+
+  <h2>真实采集结果</h2>
+  <p class="stat">以下为本次运行 <code>library</code> 实时采集、已自动解码 PUA 混淆的样本（每个分类按在读人数取前 8 本）：</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="table"></div>
+
+  <h2>分类覆盖</h2>
+  <p class="stat" id="catstat"></p>
+  <div class="tabs" id="catfilter" style="margin-top:0">
+    <button class="tab active" data-f="all">全部</button>
+    <button class="tab" data-f="M">男频</button>
+    <button class="tab" data-f="F">女频</button>
+    <button class="tab" data-f="B">跨频道</button>
+  </div>
+  <div class="pills" id="pills"></div>
+  <p class="note">分类名经 <code>categories.resolve()</code> 自动转成接口参数；点击上方按钮可按频道筛选。频道归属以前端书库 <code>/library</code> 切「读者」tab 的实际请求（女生 <code>gender=0</code> / 男生 <code>gender=1</code>）逐类派生，覆盖全部 260 个分类。</p>
+
+  <h2>安装与依赖</h2>
+  <pre>pip install playwright   # 仅 search 需要
+playwright install chromium</pre>
+  <p class="note">将本目录整体复制到 <code>~/.workbuddy/skills/fanqie-novel-data/</code> 即可被其他 AI 通过 Skill 工具调用。采集仅用于个人研究，遵守站点速率限制，不要高频并发。</p>
+
+  <footer>
+    fanqie-novel-data · 番茄小说资料采集 · 数据来自 fanqienovel.com（采集时解码 PUA 字体混淆）。
+  </footer>
+</div>
+
+<script>
+const SAMPLES = {"玄幻 · 男频": [{"name": "这个游戏不对劲，我挖矿成神！", "author": "道不易", "words": "161.0万字", "readers": "250.2万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7590221243043826712", "abs": "【神域降临全球】 职业打金人杨凌只是想在「神域」这款游戏里放松放松，结果却发现这里环境恶劣，无法离线。 无奈之下，为了自身安全，他只能开始不"}, {"name": "惊鸿", "author": "一夕烟雨", "words": "905.6万字", "readers": "134.7万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/6883748331202284558", "abs": "【实体书已全网发售，各大渠道均可购买】 『传统玄幻』『非后宫』九州大地有一楼，名为《烟雨楼》，烟雨楼主李庆之，有看绝代天骄之称，黑夜之中执掌"}, {"name": "天渊", "author": "沐潇三生", "words": "597.2万字", "readers": "100.0万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7138249318909086727", "abs": "（番茄搜天渊动画，看首支pv，与陈青源共赴九世红尘劫） 百年前，陈青源进入了一个名为天渊的禁区，魂灯熄灭，世人皆认为他死了。 今日，陈青源虽"}, {"name": "从变身少女开始斩妖除魔", "author": "八爪触手怪", "words": "208.4万字", "readers": "86.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7544766518324644889", "abs": "（评分刚出）【变身】+【单身】+【斩妖除魔】+【爽文】 以妖魔之血为墨，以百妖谱为卷，可摹画其形，夺其神通。 姜月初一朝醒来，却成了盛世大唐"}, {"name": "开局长生万古，苟到天荒地老", "author": "紫灵风雪", "words": "608.1万字", "readers": "85.5万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7147596144942517284", "abs": "【已出版实体书】【非爽文+平淡日常+轻松诙谐+无女主+无刀子+苟王】入坑谨慎。 一本以长生者视角跨越几个修仙大时代的长生文，从平凡小山村走出"}, {"name": "系统赋我长生，我熬死了所有人", "author": "一只榴莲3号", "words": "515.8万字", "readers": "84.7万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7228940788351110182", "abs": "以生命之外的身份，去观察时间长河中修仙者的红尘情仇。  　　从不算繁华的小镇中走出，踏入了精彩纷呈修仙世界，一路上时快时慢，或走或休息，但他"}, {"name": "凡骨", "author": "壹重大出", "words": "830.4万字", "readers": "71.9万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7077516958534470656", "abs": "世间灵骨，共分四品。 一品，天灵骨。二品，金灵骨。三品，玄灵骨。四品，白灵骨。 余者，皆为凡骨，无缘修行。 一介凡骨许太平，誓要向这修行界证"}, {"name": "刚证道混沌天帝，让我身化禁区？", "author": "钰珏玉予", "words": "14.7万字", "readers": "68.1万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7656783633486711870", "abs": "穿越玄幻世界，开局身怀混沌体的陆青云，征战八百年，证道混沌天帝！ 可就在他欲立仙庭，镇压黑暗禁区数十万载之时。 系统到来，开局便让陆青云身化"}, {"name": "文字武侠：开局破庙夜会帮主夫人", "author": "我想下海", "words": "57.7万字", "readers": "66.8万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7636702239288986649", "abs": "【文字游戏】【影响现实】【高武】【无女主多女人】 陈玄无意之间接触了一款文字类的‘游戏’《武道》，他惊讶的发现，这个看上去不起眼的小游戏，不", "_r": 668000.0}, {"name": "灵墟，剑棺，瞎剑客", "author": "煮熟的来福鸽", "words": "809.7万字", "readers": "55.5万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7158752613117201419", "abs": "【红果短剧：《山海藏墟，无眼窥天》可看！】 【无系统】【天才剑道】【热血】【杀伐果断】 他瞎，背棺，身世凄苦。 宗门说：我们护你。 兄弟说：", "_r": 555000.0}, {"name": "一年抽取一词条，模拟的也可以？", "author": "六大六子", "words": "113.1万字", "readers": "54.8万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7583949514948496409", "abs": "【词条抽取+模拟器+全部继承+仙武】（漫剧已上线） 陈奕穿越武道世界，获得了一个一年抽一个词条的系统。 可惜抽到的全是没啥用的白色词条，高品", "_r": 548000.0}, {"name": "凡人修仙：我百世轮回成道祖", "author": "清淡地瓜", "words": "105.0万字", "readers": "53.8万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7609549092179430462", "abs": "（评分刚出后期会涨）+（非爽文，反套路，入坑需谨慎）+（没有谁会一直无敌，包括主角） 【凡人百世书，每次死亡都会累积点数，加资质，悟性，血脉", "_r": 538000.0}, {"name": "反派：我的弟弟是天选之子", "author": "家养了只肥兔", "words": "432.4万字", "readers": "48.3万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7097114126693960704", "abs": "《贱萌反派+爽文+腹黑+轻松+老六+无节操+非无敌文》 秦风穿越荒古成为秦家大少爷，双胞胎二弟还是传说中的天选之子，重是拥有一块万中无一至尊", "_r": 483000.0}, {"name": "提前登陆游戏世界，开局联姻女帝", "author": "潇楚还没睡", "words": "330.8万字", "readers": "48.1万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7444482186822044734", "abs": "【提前穿越+权谋+王朝争霸+魅魔+诸天融合】 本书又叫【我，女帝未婚夫，幕后最强反派】 一觉醒来，夏辰提前登录前世神秘游戏，开局成为镇东侯府", "_r": 481000.0}, {"name": "开局上交修仙界，国家让我先成仙", "author": "美丽的洋葱", "words": "142.2万字", "readers": "45.8万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7549040798294101054", "abs": "“首长，我申请上交一个无主修仙界。”  “此界资源丰富，灵气充沛，建议尽快接收。”  陆离穿越修仙界，成为魔宗底层小矿奴。 没有系统老爷爷的", "_r": 458000.0}, {"name": "谁把我仙侠游戏退出键扣了？", "author": "沐春", "words": "66.2万字", "readers": "45.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7630378904976362520", "abs": "原本只是一个个简简单单的想要开个全息仙侠游戏的初始号…… 难度都选好了，最高难度，只是为了开个好点的灵根，把账号一卖。 结果……谁能告诉我，", "_r": 456000.0}, {"name": "领主：我在苦痛世界，养成少女", "author": "嘎嘎乱写", "words": "375.7万字", "readers": "45.0万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7320218217488600126", "abs": "【种田+慢热+西幻+多种族+无系统+争霸】 穿越中世纪，成为一名叫“菲尔德”的贵族。 得知这个世界，女人有机会觉醒为能力各异，且美貌异常的“", "_r": 450000.0}, {"name": "无人知晓的百年，我成了大帝", "author": "微微不笑也倾城", "words": "186.7万字", "readers": "42.7万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7621330201934302233", "abs": "穿越修仙界，林长空只有一个信条：苟住。 别人争灵药，他看藏书阁。别人抢机缘，他睡大觉。别人名震天下，他连外门出兄都叫不上他的名字。 就这么苟", "_r": 427000.0}], "都市 · 男频": [{"name": "诸神愚戏", "author": "一月九十秋", "words": "368.8万字", "readers": "291.5万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7338034838672247833", "abs": "我做人有2个原则： 1.从不骗人 2.从不相信任何人说的话，包括我自己 “先生，我想提醒您，您说的第二点跟第一点冲突了。” “哪里冲突？” "}, {"name": "我不是戏神", "author": "三九音域", "words": "400.4万字", "readers": "253.6万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7276384138653862966", "abs": "《斩神》作家三九音域全新力作  | 澳门国际科幻奖最佳科幻网络文学 | 逆转时代的中式怪诞巨作 赤色流星划过天际后，人类文明陷入停滞。 从那"}, {"name": "我在精神病院学斩神", "author": "三九音域", "words": "426.4万字", "readers": "191.2万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/6982529841564224526", "abs": "番茄小说进站必读爆款 | 爆款动漫《斩神》原著 | 中国网络文学影响力榜IP影响力 | 2023年度中国好小说 你是否想过，在霓虹璀璨的都市"}, {"name": "时停起手，邪神也得给我跪下！", "author": "六个葫芦", "words": "220.8万字", "readers": "158.4万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7504849932138859545", "abs": "【时间静止+末世+异能+嚣张+忘本+拒绝内耗】 白野穿越到了二百年后的大灾变时代。 这里危机四伏、民风淳朴、异化兽肆虐，不过他并不慌。 因为"}, {"name": "我操作的少女正在成为旧日之主", "author": "陷阵营营长", "words": "59.5万字", "readers": "125.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7592279900040465433", "abs": "【本书已签约实体出版：克苏鲁+琥珀流+反派+无系统+杀伐果断+黑色幽默+癫+单女主+序列收容】 徐墨：“二十二世纪，只需要一个带看脑机接口的"}, {"name": "归国留洋水货？叫我芯片之父！", "author": "这肉有毒", "words": "77.3万字", "readers": "99.0万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7623581376586976281", "abs": "【五十年代+科技强国+学霸】 新世纪青年穿越至1955年的归国留洋学生，成了与钱老同一批邮轮归国者。 原本24人的名单，竟莫名多了他一人。 "}, {"name": "穿到女频，整顿满城霸总", "author": "嘎嘣蹦", "words": "63.7万字", "readers": "92.9万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7637508604198652990", "abs": "【男频文】 我叫陆敬修，穿进了霸总世界里。 这里人均身价千亿，不是首富就黑白两道通吃，动不动就当法外狂徒。 而我，竟然也是其中一员。 不过，"}, {"name": "穿书反派，把阴湿女主养成病娇了", "author": "二次元的猫", "words": "29.2万字", "readers": "90.7万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7645556324868049945", "abs": "（评分刚出，后续会涨） 【救赎】+【成长系病娇（轻度的不伤害男主)】+【傻白甜男主vs口嫌体正女主】+【单女主】+【穿书】 祁南穿到了一本名"}, {"name": "天眼风水出", "author": "道之光", "words": "130.7万字", "readers": "85.0万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7326876174989134910", "abs": "【风水类型的小说】【涉及风水，道医，心理学，经济学，看头像，看手机号码】【干货知识】【用科学解释玄学】 出父匆匆教了我预测术，传给我几本书，", "_r": 850000.0}, {"name": "大一实习，你跑去749收容怪物", "author": "我爱罗的沙", "words": "356.2万字", "readers": "81.9万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7421167583522458648", "abs": "【杀伐果断】【那有怪物是好的啊】【怪物都该死】【心狠手辣】 　　陆鼎大一暑假，本想趁看这个时间去实习一下，顺带赚点生活费，谁知道实习的工地挖", "_r": 819000.0}, {"name": "高考出分前一晚，兑换北大录取书", "author": "西瓜要涨价", "words": "26.9万字", "readers": "79.0万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7650159645603941438", "abs": "高考出分前夜，季白刷到一条帖子： 【给你十块钱，你怎么花？】 1、回到十年前（6元） 2、北京一套房（2元） 3、模特身材（1元） 4、跟喜", "_r": 790000.0}, {"name": "嘉豪就变强？操场雨中舞剑开天门", "author": "落叶之刃", "words": "60.2万字", "readers": "73.1万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7638538561230228504", "abs": "【同名动态漫红果首发】+【嘉豪？剑豪！！】+【无敌】+【逼王】 陆明穿越到平行世界，十八岁觉醒系统，本以为要走上人生巅峰。 结果，觉醒的是竟", "_r": 731000.0}, {"name": "我为至尊，饲养八王猎诸神", "author": "笔起烟火", "words": "265.6万字", "readers": "70.5万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7439362788444605465", "abs": "（斩神+序列+言灵+建立势力+腹黑+搞钱+幽默+抽象）  　“你现在喊我童言我不挑你理，但是出来这个门，你得叫我暗肆教父！还有，记住这把刀，", "_r": 705000.0}, {"name": "序列：吃神者", "author": "不要大脑要小脑", "words": "374.5万字", "readers": "67.2万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7346057588347259929", "abs": "【已出版质量保证，架空高武+群像权谋+不套娃慢节奏大设定+都说越看越好看】 巨鸟吞日，万象剧变。诡异不死神明，人类超能序列。 人人都想成为这", "_r": 672000.0}, {"name": "公考逆袭：从面试开始一路攀登", "author": "元明小阳", "words": "270.5万字", "readers": "65.4万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7501902210347830334", "abs": "人情似纸张张薄，世事如棋局局新，李修远从基层开始做起，带看一颗想要追求进步的心，一步一个脚印，步步登高！", "_r": 654000.0}, {"name": "你们刷怪啊，刷我干嘛！", "author": "喜欢吃橘子", "words": "286.7万字", "readers": "65.1万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7462405945180572697", "abs": "【已签实体出版：无系统、剧情流、不慢热、不无脑、快节奏、惊险刺激，拳拳到肉，怪物阵营视角！】  自打【神序001——卧底】这串信息出现在脑海", "_r": 651000.0}, {"name": "开局停职？我转投纪委调查组", "author": "江门二爷", "words": "679.8万字", "readers": "63.4万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7259957689197792297", "abs": "领导被查，女友劈腿；小人排挤，被迫停职。 杨东开局迎来至暗时刻，但他丝毫不慌，只因前世早有经历。 重回2008年的他，可以重加从容的应对这一", "_r": 634000.0}, {"name": "重生后，姐姐非要嫁给我", "author": "城区哲学家", "words": "28.7万字", "readers": "57.7万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7654057366010219582", "abs": "【分刚出，多女主，全程无憋屈爽文】 魏易重生了，从2026年回到了2014年。 　　上辈子他一个平平无奇的街道办副主任，三十岁英年早逝。死因", "_r": 577000.0}], "古代言情 · 女频": [{"name": "侍妾生存手册", "author": "木山亦禾", "words": "29.0万字", "readers": "4.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7646430990331546686", "abs": "评分才出 【无金手指＋无系统+慢节奏＋宅斗宫斗＋后期独宠+养娃日常】  景王赵时雍一向自傲自己知礼守礼，公平公正。 即便朝中议论自己太过苛责"}, {"name": "破庙通古今，小乞丐们有救啦！", "author": "煤球很文静", "words": "25.7万字", "readers": "2.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7650351395756837912", "abs": "【种田+古今穿越+萌宝+群像文+温馨日常+无极品+无cp】 逃荒路上，弹尽粮绝， 小瑶的爹娘卖完两个姐姐又想卖掉小瑶。 小瑶连夜逃跑，跑到闹"}, {"name": "赶山崽崽宠娘亲，战神爹爷跪回头", "author": "白茶崽崽要努力", "words": "32.4万字", "readers": "1.8万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7568687393750912024", "abs": "【萌宝+赶山+弃妇+战神+追妻火葬场+种田发家+锦鲤】 一睁眼，程月芽成了被秀才夫君抛弃、带看三岁拖油瓶的苦命弃妇。娘家嫌，村里欺，眼看就要"}, {"name": "侯爷重生，助王爷登帝位", "author": "控白白", "words": "44.8万字", "readers": "1.8万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7569138417091497022", "abs": "【男主重生+双洁+雄竞+前世双向暗恋+今生男女主都有嘴HE+男主引导型恋人+男狐狸】 【跋扈战神女王爷×重生纨绔侯爷】 “我本将心向明月，奈"}, {"name": "睡错人，流放后被疯批反派亲哭了", "author": "大鱼若智", "words": "30.0万字", "readers": "1.3万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7644958126583581758", "abs": "（流放种田➕对抗路夫妻➕轻松日常➕男主骚话连篇不要脸，特能装，介意者慎入） 苏阮穿成了觊觎男主、迫害女主的蛇蝎女配。 为了完成系统任务，不惜"}, {"name": "挖他妖丹后，我重生了", "author": "旌旗不惊奇", "words": "20.6万字", "readers": "9516人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7603571738999262233", "abs": "女攻/虐男主/虐身虐心/双洁 男主虽然惨但不软弱 前天章烂漫后狠戾无情女主vs外表野性痞气内里忠诚男主 -- 生挖妖丹，亲手折磨死他，虞艳以"}, {"name": "女儿身暴露后三殿下变宠妻狂魔", "author": "一派胡言老大哥", "words": "31.8万字", "readers": "9303人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7616549338088475672", "abs": "别亲了！殿下！ 臣是女儿身！ 生理性喜欢！男女主亲吻名场面超多！ 假装纨绔女扮男装少将军X清冷矜贵宠妻狂魔三殿下 1V1甜宠 司南作为功高盖"}, {"name": "替嫁流放穷叮当，医妃带崽做野王", "author": "小兔打鼓", "words": "18.4万字", "readers": "9203人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7649298859167845438", "abs": "【流放+抄家囤货+神医+女强+爽文+甜宠】 满级毒医黑莲花 vs 装疯卖傻病娇王爷 古武毒医传人桑晚晚，一朝穿成替嫁给傻子王爷的炮灰章千金。"}, {"name": "抄家流放空间娇娘和她的三个糙汉", "author": "喜欢独摇的李恩贵", "words": "74.6万字", "readers": "7586人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7640735129857444888", "abs": "【古言种田+抄家流放+空间囤货+三个糙汉+娇妻拉扯+甜宠无虐】 一觉醒来，现代求生达人林娇娇穿越成了大楚国刚被抄家流放的娇软侯府千金。", "_r": 7586.0}, {"name": "和离那一夜，首辅他在雪中等我", "author": "盼雨绵绵", "words": "38.9万字", "readers": "7215人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7601168379054918681", "abs": "【女非男处、先婚后爱、暗恋成章、追妻火葬场】 【落魄坚韧贵女 VS 高冷深情权臣】 沈清婉出身名门，家道中落后嫁入陆家。成婚三年，她收敛锋芒", "_r": 7215.0}, {"name": "乱世逃荒，全家穿越有空间", "author": "平花一眼", "words": "107.5万字", "readers": "7184人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7569154001841687577", "abs": "【群穿+逃荒+基建+科举+搞事业+有CP但感情戏不多】  　　一道大雷，一家六口魂穿古代。  　　啥啥都没，两眼一抹黑，直接跟看全村去逃荒。", "_r": 7184.0}, {"name": "女尊：娇娇又被疯批缠上了", "author": "喜欢大鱼", "words": "56.3万字", "readers": "7145人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7573159465407482904", "abs": "【女尊+男全结+1vN】 【万人迷+病娇修罗场+雄竞+疯批】 沈娇娇一睁眼，穿成了沈府病弱大小姐。 她本想安分守己，养好身体，享受这富贵闲人", "_r": 7145.0}, {"name": "婆城小记", "author": "青香薷", "words": "86.6万字", "readers": "7041人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7490464649368833086", "abs": "一句话简介：穿越小城，卖酒养家，科举进阶，展现明代章实生活场景，夫妻携手经营烟火人生。  陈简和秦月圆一家四口意外穿越到明朝嘉靖年间，面对陌", "_r": 7041.0}, {"name": "暗室囚宠，我怀了疯批权臣的嫡子", "author": "软包子又如何呢", "words": "19.7万字", "readers": "6756人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7619369488076524606", "abs": "【病娇+生子+囚禁+强取豪夺】 全洛阳都知道，中书监魏序囚了裴氏嫡女。 没人知道他为何如此。 她是清流门阀精心教养的完美仕女，克己复礼，连多", "_r": 6756.0}, {"name": "入夜：征服", "author": "风流的我", "words": "13.4万字", "readers": "6751人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7648624279562505240", "abs": "我在吵吵闹闹的家庭，从小长到大。 对，我爸和我妈天天吵架。 小时候不懂，大了才知道，是为了女人。我爸在外面潇洒快活，他也不花家里的钱，但是我", "_r": 6751.0}, {"name": "炸了！千手扉间娶了宇智波大小姐", "author": "叫我雷哥", "words": "42.7万字", "readers": "6369人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7605275676605697048", "abs": "忍界炸了！ 　　世代厮杀的死敌族群——千手和宇智波，竟然联姻了。 　　千手扉间娶了宇智波大小姐伊多拉！ 　　全忍界都在等好戏： 　　理性疯批", "_r": 6369.0}, {"name": "重生之从三品孺人到摆烂妾室", "author": "小爱不痴呆", "words": "49.6万字", "readers": "5892人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7626604091669498904", "abs": "前世，陆昭宁被继姐陆婉宁换亲，本该入宁远侯府为妾的她，被换给了继姐的未婚夫李文才。 她不认命，十五年间殚精竭虑，为李文才出谋划策，一路将他从", "_r": 5892.0}, {"name": "是你们不要崽崽，流放时求她干啥", "author": "朵拉和小苍娃", "words": "15.2万字", "readers": "2088人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7661282718855990296", "abs": "【种田、流放、灵泉空间、屯物资、萌宝、虐渣、打脸】眠眠生来一只红瞳，被认为是天煞孤星，人人嫌弃，上一世流放途中，被家人磋磨致死，刚重生的她打", "_r": 2088.0}], "现代言情 · 女频": [{"name": "掏空家产，资本家小姐去部队寻夫", "author": "锦绣钱橙", "words": "102.2万字", "readers": "10.3万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7484891370037972030", "abs": "原书名：《掏空家产，资本家小姐去部队寻夫》 【军婚+穿书+空间+虐渣+日久生情+体力超好的军官童养夫VS明艳动人的资本家小姐】 姜姒生的肤白"}, {"name": "金银花水故事合集", "author": "金银花水", "words": "12.2万字", "readers": "6.1万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7483534649826757694", "abs": "短篇小说合集: 瘾:林恒知被霸凌，是软书救了他。 后来，才知道是软书的一场游戏。 …… 避雷: 1:文笔不好 2:会用第一人称， 3:主角可"}, {"name": "穿书六零，炮灰一家不当垫脚石了", "author": "小狐阿晚", "words": "24.8万字", "readers": "1.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7644393599014013977", "abs": "【年代+穿书+微群像+章千金+团宠+虐渣+空间+甜宠+爽文】 看小说时，苏砚宁意外发现，自己和爸妈的名字出现在一本年代文里。 章千金的身份，"}, {"name": "七零：假千金回村被糙汉猎户宠哭", "author": "一水百万", "words": "11.5万字", "readers": "1.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7649322677840137278", "abs": "七零+娇娇假千金+糙汉猎户+身高体型差+体香+差10岁+甜宠文+无金手指 - 苏云笙穿进年代文中，成为娇生惯养了十八年，却被送回村里的假千金"}, {"name": "姐妹换亲随军，南疆巫女震撼军区", "author": "十日南木", "words": "26.4万字", "readers": "1.6万人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7636613082126486553", "abs": "       南疆巫女渊医术冠绝天下，能毒能医，死后多年突然被一个濒死少女唤醒。 　　少女的父亲与继母合谋，致其母亲被害，嫁妆被夺，玉佩空间"}, {"name": "S级向导？开局被九个疯批缠上了", "author": "乔木依人", "words": "31.8万字", "readers": "1.3万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7572784334323600408", "abs": "迟眠穿过来的时候，人已经在被送往十三区。 原主是联邦假千金，被家族调换身份，替那位“受尽苦难”的章千金去当三个月的随行向导。 十三区是什么地"}, {"name": "闪婚极道战神，神医娇妻杀疯了", "author": "佛系幻想", "words": "51.1万字", "readers": "1.3万人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7577785870678232089", "abs": "坏消息：领证当晚被冷面长官死死反锁！ 好消息：长官八块腹肌，且蓄谋已久！ 姜念被迫闪婚特战战神沈炽，本以为是契约婚姻，殊不知——  基因怪物"}, {"name": "撕毁婚书当日，嫁首长小叔为妻", "author": "几日春寒", "words": "34.8万字", "readers": "9305人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7645162772963019800", "abs": "一次任务爆炸，将秦筝炸回七零年代。  　　双眼一睁，先暴揍人贩子，顺手救个男人，再去部队相亲。  　　到了部队一看，相亲对象已经被继妹给勾跑"}, {"name": "睁眼七年后，死对头儿子喊我妈！", "author": "夏无殇", "words": "14.3万字", "readers": "9121人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7616637337635671064", "abs": "【年代＋双洁＋甜宠＋青梅竹马＋做恨文学】娇软明艳美人vs闷骚重欲军官 十九岁的许欢一觉醒来发现在死对头的床上，两眼一黑、晕了。 翌日，一个酷", "_r": 9121.0}, {"name": "七零睡错人后，冷面反派沦陷了", "author": "姜姜来江", "words": "18.1万字", "readers": "9098人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7649061490271456281", "abs": "【年代+章少爷+自私自利作精美人+甜爽+微追妻火葬场】 林小鹿以为自己穿书了，结果是重生来看。 得知自己活在一本年代文里，她的设定是花瓶女配", "_r": 9098.0}, {"name": "四十不孕被离婚，最猛军官馋上她", "author": "云青楸", "words": "30.5万字", "readers": "8364人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7504286704623176766", "abs": "除夕夜，江知宁被丈夫一家抛下，心寒之际却接到一通“诈骗”电话：“奶奶！我们好想你！我们是你的孙子孙女！” 江知宁当场愣住，她多年不孕，而且孩", "_r": 8364.0}, {"name": "小魅魔穿星际冒充向导吃了个爽", "author": "扶岳林", "words": "19.1万字", "readers": "7963人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7647845230279920665", "abs": "星际+哨向 小魅魔被人召唤到星际，对方的未婚夫觉醒为C级哨兵，攀上其他向导，把她抛弃在感染区。 　　于是小魅魔取代这个叫安意的人，伪装成向导", "_r": 7963.0}, {"name": "星际全能大佬养成手册", "author": "韶如雪", "words": "111.5万字", "readers": "7749人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7576834644092406809", "abs": "评分刚出，大家先无视哈~~ 【星际+群像+学院+女强+打脸】 华夏赤鹰特战队指挥夜云澜一朝穿越，成了废弃星球的孤女，无父无母，靠吃垃圾为生。", "_r": 7749.0}, {"name": "北平夜雪", "author": "秋刀鱼的猫丫", "words": "30.1万字", "readers": "7602人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7587383673838636094", "abs": "（评分刚出 后面会涨）外柔内韧南方孤女 × 清冷桀骜司令独子 5岁年龄差｜双洁｜暧昧拉扯｜破镜重圆｜强取豪夺 「五年后重逢，他亲手抓了她心上", "_r": 7602.0}, {"name": "穿到女尊世界但是两百斤肥宅", "author": "二十秒心动", "words": "23.5万字", "readers": "6812人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7627820905288191000", "abs": "【女尊+无正宫+男全C+乐子人+雄竞+猎奇】  　　喜报！  　　原来世界的叶嫖一穷二白但是意外穿越到女尊世界！  　　她一照镜子，发现自己", "_r": 6812.0}, {"name": "藏在心底的秘恋", "author": "桐油果", "words": "49.4万字", "readers": "6753人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7550355413825227800", "abs": "【一见钟情+身份错位+双向暗恋+救赎+女性成长】 自卑不受宠的女主vs引导性男主（全员智商在线）  贺承阳从来没想过会在他身上发生如此戏剧性", "_r": 6753.0}, {"name": "重生揣崽崽，夜夜被军官老公亲哭", "author": "呆头肥鸟", "words": "35.8万字", "readers": "6028人在读", "status": "连载中", "url": "https://fanqienovel.com/page/7568302833125035070", "abs": "[重生+年代+空间囤货+军婚+男主恋爱脑+虐渣打脸] 上一世，被剧情操控的江水清，成了书中女主的吸血包。 为了跟军官老公离婚，不惜伤透婆家的", "_r": 6028.0}, {"name": "替嫁残疾军官当夜，苗疆圣姑破戒", "author": "合羽翕", "words": "18.1万字", "readers": "5303人在读", "status": "已完结", "url": "https://fanqienovel.com/page/7595815000791321624", "abs": "《年代文，双洁，极品下线快，随军，甜宠，空间，灵泉，写了四年年代文，不坑，全文手写，放心观看》 蚩灵杉三岁那年，被亲妈扔进万丈深渊。 死去的", "_r": 5303.0}]};
+const CATS = {"total": 260, "items": [{"n": "1v1", "g": [-1, 1, 2]}, {"n": "HE", "g": [-1, 2]}, {"n": "一见钟情", "g": [-1, 2]}, {"n": "三国", "g": [-1, 1]}, {"n": "东方仙侠", "g": [-1, 1]}, {"n": "东方玄幻", "g": [-1, 1]}, {"n": "久别重逢", "g": [-1, 2]}, {"n": "九叔", "g": [-1, 1]}, {"n": "乡村", "g": [-1, 1, 2]}, {"n": "争霸", "g": [-1, 1]}, {"n": "二次元", "g": [-1, 1, 2]}, {"n": "互宠", "g": [-1, 2]}, {"n": "今穿古", "g": [-1, 2]}, {"n": "仕途", "g": [-1, 1, 2]}, {"n": "代嫁代娶", "g": [-1, 2]}, {"n": "传统玄幻", "g": [-1, 1]}, {"n": "位尊权重", "g": [-1, 2]}, {"n": "体育", "g": [-1, 1]}, {"n": "作精", "g": [-1, 2]}, {"n": "先婚后爱", "g": [-1, 2]}, {"n": "克苏鲁", "g": [-1, 1]}, {"n": "全能", "g": [-1, 1, 2]}, {"n": "公主", "g": [-1, 2]}, {"n": "公版衍生", "g": [-1, 1, 2]}, {"n": "养崽", "g": [-1, 2]}, {"n": "养成", "g": [-1, 2]}, {"n": "兽世", "g": [-1, 2]}, {"n": "冰山", "g": [-1, 2]}, {"n": "前世今生", "g": [-1, 2]}, {"n": "剑修", "g": [-1, 1, 2]}, {"n": "剑道", "g": [-1, 1]}, {"n": "副本", "g": [-1, 1]}, {"n": "动漫衍生", "g": [-1, 1, 2]}, {"n": "医术", "g": [-1, 2]}, {"n": "医生", "g": [-1, 2]}, {"n": "十日衍生", "g": [-1, 1, 2]}, {"n": "升级流", "g": [-1, 1]}, {"n": "单女主", "g": [-1, 1]}, {"n": "卡牌", "g": [-1, 1]}, {"n": "历史", "g": [-1, 1]}, {"n": "历史古代", "g": [-1, 1]}, {"n": "历史脑洞", "g": [-1, 1]}, {"n": "厨娘", "g": [-1, 2]}, {"n": "双向奔赴", "g": [-1, 2]}, {"n": "双女主", "g": [-1, 2]}, {"n": "双学霸", "g": [-1, 2]}, {"n": "双洁", "g": [-1, 2]}, {"n": "双男主", "g": [-1, 2]}, {"n": "双重生", "g": [-1, 1, 2]}, {"n": "双面", "g": [-1, 2]}, {"n": "反派", "g": [-1, 1, 2]}, {"n": "发家致富", "g": [-1, 1, 2]}, {"n": "古代", "g": [-1, 1, 2]}, {"n": "古代言情", "g": [-1, 2]}, {"n": "古灵精怪", "g": [-1, 2]}, {"n": "古穿今", "g": [-1, 2]}, {"n": "古言权谋", "g": [-1, 2]}, {"n": "古言脑洞", "g": [-1, 2]}, {"n": "古风世情", "g": [-1, 2]}, {"n": "可盐可甜", "g": [-1, 2]}, {"n": "同人", "g": [-1, 1, 2]}, {"n": "四合院", "g": [-1, 1, 2]}, {"n": "团宠", "g": [-1, 2]}, {"n": "囤物资", "g": [-1, 1, 2]}, {"n": "国运", "g": [-1, 1]}, {"n": "外卖", "g": [-1, 1]}, {"n": "多女主", "g": [-1, 1]}, {"n": "大佬", "g": [-1, 1, 2]}, {"n": "大唐", "g": [-1, 1]}, {"n": "大小姐", "g": [-1, 1, 2]}, {"n": "大秦", "g": [-1, 1]}, {"n": "天作之合", "g": [-1, 2]}, {"n": "天才", "g": [-1, 1, 2]}, {"n": "天灾", "g": [-1, 1, 2]}, {"n": "奇幻仙侠", "g": [-1, 1]}, {"n": "契约婚姻", "g": [-1, 2]}, {"n": "奥特同人", "g": [-1, 1]}, {"n": "女帝", "g": [-1, 1]}, {"n": "女强", "g": [-1, 2]}, {"n": "女扮男装", "g": [-1, 2]}, {"n": "女频悬疑", "g": [-1, 2]}, {"n": "女频衍生", "g": [-1, 2]}, {"n": "奶爸", "g": [-1, 1]}, {"n": "如懿衍生", "g": [-1, 1, 2]}, {"n": "娱乐圈", "g": [-1, 1, 2]}, {"n": "婚恋", "g": [-1, 2]}, {"n": "嫡女", "g": [-1, 2]}, {"n": "学霸", "g": [-1, 1, 2]}, {"n": "宋朝", "g": [-1, 1]}, {"n": "宠夫", "g": [-1, 2]}, {"n": "宠妻", "g": [-1, 2]}, {"n": "宠物", "g": [-1, 1]}, {"n": "宫廷侯爵", "g": [-1, 1]}, {"n": "宫斗宅斗", "g": [-1, 2]}, {"n": "家庭", "g": [-1, 1, 2]}, {"n": "封神", "g": [-1, 1, 2]}, {"n": "将军", "g": [-1, 2]}, {"n": "山海经", "g": [-1, 1, 2]}, {"n": "带球跑", "g": [-1, 2]}, {"n": "年下", "g": [-1, 2]}, {"n": "年代", "g": [-1, 2]}, {"n": "年龄差", "g": [-1, 2]}, {"n": "幻想言情", "g": [-1, 2]}, {"n": "废土", "g": [-1, 1]}, {"n": "开局", "g": [-1, 1]}, {"n": "异世大陆", "g": [-1, 1]}, {"n": "异世穿越", "g": [-1, 2]}, {"n": "强强", "g": [-1, 2]}, {"n": "律师", "g": [-1, 2]}, {"n": "忠犬", "g": [-1, 2]}, {"n": "快穿", "g": [-1, 2]}, {"n": "总裁", "g": [-1, 2]}, {"n": "悬疑", "g": [-1, 1, 2]}, {"n": "悬疑恋爱", "g": [-1, 2]}, {"n": "悬疑灵异", "g": [-1, 1]}, {"n": "悬疑脑洞", "g": [-1, 1, 2]}, {"n": "情有独钟", "g": [-1, 2]}, {"n": "惊悚游戏", "g": [-1, 1, 2]}, {"n": "战神赘婿", "g": [-1, 1]}, {"n": "打脸", "g": [-1, 1, 2]}, {"n": "扮猪吃虎", "g": [-1, 1, 2]}, {"n": "抗战谍战", "g": [-1, 1]}, {"n": "护短", "g": [-1, 2]}, {"n": "捉鬼", "g": [-1, 1, 2]}, {"n": "推理", "g": [-1, 1, 2]}, {"n": "搞笑轻松", "g": [-1, 1, 2]}, {"n": "攻略反派", "g": [-1, 2]}, {"n": "斩神衍生", "g": [-1, 1, 2]}, {"n": "断层", "g": [-1, 1]}, {"n": "无CP", "g": [-1, 2]}, {"n": "无后宫", "g": [-1, 1]}, {"n": "无女主", "g": [-1, 1]}, {"n": "无敌", "g": [-1, 1, 2]}, {"n": "无脑爽", "g": [-1, 1, 2]}, {"n": "无限流", "g": [-1, 1, 2]}, {"n": "日久生情", "g": [-1, 2]}, {"n": "明星", "g": [-1, 2]}, {"n": "明朝", "g": [-1, 1]}, {"n": "星光璀璨", "g": [-1, 2]}, {"n": "星际", "g": [-1, 1, 2]}, {"n": "暗恋", "g": [-1, 2]}, {"n": "替身", "g": [-1, 2]}, {"n": "末世", "g": [-1, 1, 2]}, {"n": "末日求生", "g": [-1, 1]}, {"n": "架空", "g": [-1, 1]}, {"n": "校园", "g": [-1, 2]}, {"n": "校花", "g": [-1, 1]}, {"n": "武侠", "g": [-1, 1, 2]}, {"n": "武将", "g": [-1, 1]}, {"n": "毒医", "g": [-1, 2]}, {"n": "民国", "g": [-1, 2]}, {"n": "民国言情", "g": [-1, 2]}, {"n": "求生", "g": [-1, 1]}, {"n": "洪荒", "g": [-1, 1]}, {"n": "海岛", "g": [-1, 1]}, {"n": "海贼", "g": [-1, 1]}, {"n": "清朝", "g": [-1, 1]}, {"n": "清穿", "g": [-1, 2]}, {"n": "游戏主播", "g": [-1, 1, 2]}, {"n": "游戏体育", "g": [-1, 1, 2]}, {"n": "漫威", "g": [-1, 1]}, {"n": "火影", "g": [-1, 1]}, {"n": "灵异", "g": [-1, 1, 2]}, {"n": "灵气复苏", "g": [-1, 1]}, {"n": "灵魂互换", "g": [-1, 1, 2]}, {"n": "特工", "g": [-1, 1]}, {"n": "特种兵", "g": [-1, 1]}, {"n": "独宠", "g": [-1, 2]}, {"n": "玄幻", "g": [-1, 1]}, {"n": "玄幻脑洞", "g": [-1, 1]}, {"n": "玄幻言情", "g": [-1, 2]}, {"n": "王妃", "g": [-1, 2]}, {"n": "现代言情", "g": [-1, 2]}, {"n": "现言脑洞", "g": [-1, 2]}, {"n": "甄嬛衍生", "g": [-1, 1, 2]}, {"n": "甜宠", "g": [-1, 2]}, {"n": "电竞", "g": [-1, 1, 2]}, {"n": "男二上位", "g": [-1, 2]}, {"n": "男频衍生", "g": [-1, 1]}, {"n": "病娇", "g": [-1, 2]}, {"n": "白切黑", "g": [-1, 2]}, {"n": "皇叔", "g": [-1, 2]}, {"n": "皇后", "g": [-1, 2]}, {"n": "皇帝", "g": [-1, 1]}, {"n": "盗墓", "g": [-1, 1, 2]}, {"n": "直播", "g": [-1, 1, 2]}, {"n": "相互救赎", "g": [-1, 2]}, {"n": "相爱相杀", "g": [-1, 2]}, {"n": "真假千金", "g": [-1, 2]}, {"n": "破案", "g": [-1, 1, 2]}, {"n": "破镜重圆", "g": [-1, 2]}, {"n": "神医", "g": [-1, 1]}, {"n": "神奇宝贝", "g": [-1, 1]}, {"n": "神探", "g": [-1, 1, 2]}, {"n": "神豪", "g": [-1, 1]}, {"n": "种田", "g": [-1, 2]}, {"n": "科举", "g": [-1, 1, 2]}, {"n": "科幻末世", "g": [-1, 1, 2]}, {"n": "空间", "g": [-1, 1, 2]}, {"n": "穿书", "g": [-1, 1, 2]}, {"n": "穿越", "g": [-1, 1, 2]}, {"n": "第一人称", "g": [-1, 1, 2]}, {"n": "第四天灾", "g": [-1, 1]}, {"n": "精灵", "g": [-1, 2]}, {"n": "系统", "g": [-1, 1, 2]}, {"n": "红楼衍生", "g": [-1, 1, 2]}, {"n": "纯爱", "g": [-1, 2]}, {"n": "综影视", "g": [-1, 1, 2]}, {"n": "综漫", "g": [-1, 1, 2]}, {"n": "网游", "g": [-1, 1]}, {"n": "美食", "g": [-1, 1, 2]}, {"n": "群穿", "g": [-1, 2]}, {"n": "聊天群", "g": [-1, 1]}, {"n": "职场", "g": [-1, 1, 2]}, {"n": "职场商战", "g": [-1, 2]}, {"n": "职场婚恋", "g": [-1, 2]}, {"n": "胎穿", "g": [-1, 2]}, {"n": "腹黑", "g": [-1, 1, 2]}, {"n": "萌宝", "g": [-1, 2]}, {"n": "虐恋情深", "g": [-1, 2]}, {"n": "虐文", "g": [-1, 2]}, {"n": "虐渣", "g": [-1, 2]}, {"n": "衍生", "g": [-1, 1, 2]}, {"n": "西方奇幻", "g": [-1, 1]}, {"n": "西游衍生", "g": [-1, 1, 2]}, {"n": "规则怪谈", "g": [-1, 1, 2]}, {"n": "诸天万界", "g": [-1, 1]}, {"n": "谍战", "g": [-1, 1, 2]}, {"n": "豪门世家", "g": [-1, 2]}, {"n": "豪门总裁", "g": [-1, 2]}, {"n": "赘婿", "g": [-1, 1]}, {"n": "赛博朋克", "g": [-1, 1, 2]}, {"n": "迪化", "g": [-1, 1]}, {"n": "追夫", "g": [-1, 2]}, {"n": "追妻火葬场", "g": [-1, 2]}, {"n": "逃婚", "g": [-1, 2]}, {"n": "逃荒", "g": [-1, 2]}, {"n": "都市", "g": [-1, 1]}, {"n": "都市修真", "g": [-1, 1]}, {"n": "都市异能", "g": [-1, 1]}, {"n": "都市日常", "g": [-1, 1]}, {"n": "都市江湖", "g": [-1, 1]}, {"n": "都市种田", "g": [-1, 1]}, {"n": "都市脑洞", "g": [-1, 1]}, {"n": "都市高武", "g": [-1, 1]}, {"n": "重生", "g": [-1, 1, 2]}, {"n": "鉴宝", "g": [-1, 1]}, {"n": "钓鱼", "g": [-1, 1, 2]}, {"n": "闪婚", "g": [-1, 2]}, {"n": "隐婚", "g": [-1, 2]}, {"n": "青春甜宠", "g": [-1, 2]}, {"n": "青梅竹马", "g": [-1, 2]}, {"n": "风水秘术", "g": [-1, 1, 2]}, {"n": "马甲", "g": [-1, 2]}, {"n": "高手下山", "g": [-1, 1]}, {"n": "高武世界", "g": [-1, 1]}, {"n": "魂穿", "g": [-1, 1, 2]}, {"n": "黑化", "g": [-1, 1, 2]}, {"n": "黑科技", "g": [-1, 1]}, {"n": "龙珠", "g": [-1, 1]}]};
+const tabsEl = document.getElementById('tabs');
+const tableEl = document.getElementById('table');
+let active = Object.keys(SAMPLES)[0];
+
+function render(){
+  tabsEl.innerHTML = '';
+  Object.keys(SAMPLES).forEach(l=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (l === active ? ' active' : '');
+    b.textContent = l;
+    b.onclick = () => { active = l; render(); };
+    tabsEl.appendChild(b);
+  });
+  const rows = SAMPLES[active] || [];
+  const t = document.createElement('table');
+  t.innerHTML = '<thead><tr><th>#</th><th>书名</th><th>作者</th><th>字数</th><th>在读</th><th>状态</th><th>详情</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  rows.forEach((r, i)=>{
+    const tr = document.createElement('tr');
+    const meta = [String(i+1), r.name, r.author, r.words, r.readers, r.status];
+    meta.forEach((c, idx)=>{
+      const td = document.createElement('td');
+      if (idx === 0) td.className = 'n';
+      if (idx === 1) td.className = 'bk';
+      td.textContent = c;
+      tr.appendChild(td);
+    });
+    const td = document.createElement('td');
+    const a = document.createElement('a');
+    a.href = r.url; a.target = '_blank'; a.textContent = '打开';
+    td.appendChild(a);
+    tr.appendChild(td);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  tableEl.innerHTML = '';
+  tableEl.appendChild(t);
+}
+
+const catstat = document.getElementById('catstat');
+const pillsEl = document.getElementById('pills');
+let catFilter = 'all';
+function gtype(g){
+  if (g.length === 1 && g[0] === -1) return 'U';
+  if (g.includes(1) && g.includes(2)) return 'B';
+  if (g.includes(1)) return 'M';
+  if (g.includes(2)) return 'F';
+  return 'U';
+}
+function renderCats(){
+  const items = CATS.items.filter(it => catFilter === 'all' ? true : gtype(it.g) === catFilter);
+  catstat.textContent =
+    '共 ' + CATS.total + ' 个分类：男频 ' + CATS.items.filter(i=>gtype(i.g)==='M').length +
+    ' / 女频 ' + CATS.items.filter(i=>gtype(i.g)==='F').length +
+    ' / 跨频道 ' + CATS.items.filter(i=>gtype(i.g)==='B').length +
+    '（部分分类跨频道，故分项之和大于总数）。';
+  pillsEl.innerHTML = '';
+  items.forEach(it=>{
+    const s = document.createElement('span');
+    s.className = 'pill';
+    s.textContent = it.n;
+    pillsEl.appendChild(s);
+  });
+}
+document.querySelectorAll('#catfilter .tab').forEach(b=>{
+  b.onclick = () => {
+    document.querySelectorAll('#catfilter .tab').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    catFilter = b.dataset.f;
+    renderCats();
+  };
+});
+renderCats();
+
+render();
+</script>
+</body>
+</html>

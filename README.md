@@ -1,18 +1,19 @@
 # fanqie-novel-fetcher · 番茄小说资料采集
 
-采集 [fanqienovel.com](https://fanqienovel.com) 的书名、作者、简介与阅读数据。站点用 PUA 私有区字体混淆文本，本工具在采集时自动解码为干净文字。
+采集 [fanqienovel.com](https://fanqienovel.com) 的书名、作者、简介与阅读数据。
+原站点用 PUA 私有区字体混淆文本，本工具可在采集时自动解码为准确真实的文字。
 
-[在线演示](https://logan66666.github.io/fanqie-novel-fetcher/fanqie_skill_intro.html) · [SKILL.md](./SKILL.md)（完整实现文档）
+[能力介绍](https://logan66666.github.io/fanqie-novel-fetcher/fanqie_skill_intro.html) · [SKILL.md](./SKILL.md)
 
 ## 能力一览
 
 | 命令 | 说明 | 方式 |
 |------|------|------|
 | `search` | 按关键词搜书（书名/作者/题材），支持最热/相关/最新排序 | 浏览器注入签名 + PUA 解码 |
-| `library` | 按分类+性别翻页采集书库，覆盖全部 207 个分类 | 纯 HTTP，无需浏览器 |
-| `categories` | 列出/刷新全量分类映射，自动转接口参数 | 纯 HTTP |
+| `library` | 按分类+性别翻页采集书库内容，覆盖全部 260 个分类 | 纯 HTTP，无需浏览器 |
+| `categories` | 列出/刷新全量分类（260 个，可 `--refresh` 更新），自动转接口参数 | 纯 HTTP |
 
-**配套能力**：PUA 字体自动解码（362 条映射）、缺口自动校验告警、持久化会话复用（降低风控）、本地明文缓存（减少重复请求）、可选代理池轮换、多格式导出（CSV / JSON / Markdown）。
+**配套能力**：PUA 字体自动解码（自动映射）、缺口自动校验告警、持久化会话复用（降低风控）、本地明文缓存（减少重复请求）、可选代理池轮换、多格式导出（CSV / JSON / Markdown）。
 
 ## 快速上手
 
@@ -26,7 +27,7 @@ python scripts/fanqie.py search 修仙 --top 30 --format csv
 # 书库筛选——玄幻男频，翻 3 页，导出 JSON
 python scripts/fanqie.py library --category 玄幻 --gender 男频 --pages 3 --format json
 
-# 列出全部分类（207 个）
+# 列出全部分类（260 个）
 python scripts/fanqie.py categories --format list
 
 # 首次使用建议先过一次验证（弹窗手动滑块，之后自动复用会话）
@@ -43,10 +44,6 @@ python scripts/fanqie.py auth
 - 项目级：`<项目>/.skills/fanqie-novel-fetcher/`
 
 或在仓库根目录原地运行 CLI（如上方的快速上手示例）。
-
-## 项目地址
-
-GitHub：https://github.com/Logan66666/fanqie-novel-fetcher.git
 
 ## License
 

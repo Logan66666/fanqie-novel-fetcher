@@ -48,3 +48,7 @@ python scripts/fanqie.py auth
 ## License
 
 仅供个人研究 / 选题分析使用，请遵守站点速率限制与 robots 规则。
+
+## 致谢
+
+- [Linux.do](https://linux.do) 社区的技术讨论与思路启发。

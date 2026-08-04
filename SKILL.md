@@ -1,12 +1,12 @@
 ---
-name: fanqie-novel-data
+name: fanqie-novel-fetcher
 description: 采集番茄小说网(fanqienovel.com)资料——关键词搜索、书库按分类筛选、分类查询。当用户需要从番茄小说抓取搜索结果、按分类筛选书库、或建立小说选题/竞品库时使用。
 version: 2.4.1
 author: Logan
 tags: [小说, 番茄小说, 数据采集, 网文, fanqienovel]
 ---
 
-# 番茄小说资料采集 (fanqie-novel-data)
+# 番茄小说资料采集 (fanqie-novel-fetcher)
 
 采集 https://fanqienovel.com 的资料，覆盖两类核心能力：
 
@@ -16,7 +16,7 @@ tags: [小说, 番茄小说, 数据采集, 网文, fanqienovel]
 ## 目录结构（标准 skill 布局）
 
 ```
-fanqie-novel-data/
+fanqie-novel-fetcher/
 ├── SKILL.md                      # 本文件
 ├── scripts/
 │   ├── fanqie.py                 # CLI 入口：search / library / categories

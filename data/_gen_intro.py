@@ -63,7 +63,7 @@ HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fanqie-novel-data · 番茄小说资料采集</title>
+<title>fanqie-novel-fetcher · 番茄小说资料采集</title>
 <style>
   :root{
     --bg:#0e1014; --panel:#161a21; --panel2:#1c212b; --line:#262c38;
@@ -119,17 +119,40 @@ HTML = r"""<!doctype html>
   .note{font-size:12.5px;color:var(--muted);margin-top:8px}
   footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;
     color:var(--muted);font-size:12.5px}
+  /* 侧边目录 */
+  html{scroll-behavior:smooth}
+  .repo{margin-top:14px;font-size:13.5px}
+  .repo a{font-weight:600}
+  .toc{position:fixed;top:50%;transform:translateY(-50%);left:18px;width:172px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 12px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .toc h4{margin:0 0 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;
+    padding:6px 10px;border-radius:7px;margin-bottom:2px;transition:background .15s,color .15s}
+  .toc a:hover{background:var(--panel2);color:var(--fg)}
+  .toc a.active{background:var(--accent);color:#06212e;font-weight:600}
+  @media(max-width:1380px){.toc{display:none}}
 </style>
 </head>
 <body>
+<nav class="toc" id="toc">
+  <h4>目录</h4>
+  <a href="#capabilities">能做什么</a>
+  <a href="#features">配套能力</a>
+  <a href="#usage">命令行用法</a>
+  <a href="#samples">真实采集结果</a>
+  <a href="#categories">分类覆盖</a>
+  <a href="#install">安装与依赖</a>
+</nav>
 <div class="wrap">
   <header class="hero">
     <span class="badge">Skill · 数据采集 · 番茄小说网</span>
-    <h1>fanqie-novel-data <span class="v">v2.4.1</span></h1>
+    <h1>fanqie-novel-fetcher <span class="v">v2.4.1</span></h1>
     <p class="lead">采集 fanqienovel.com 的书名、作者、简介与阅读数据。站点用 PUA 私有区字体混淆文本，本工具在采集时自动解码为干净文字，可直接用于题材调研与竞品库搭建。</p>
+    <p class="repo"><a href="https://github.com/Logan66666/fanqie-novel-fetcher.git" target="_blank" rel="noopener">GitHub 项目地址 ↗ github.com/Logan66666/fanqie-novel-fetcher</a></p>
   </header>
 
-  <h2>能做什么</h2>
+  <h2 id="capabilities">能做什么</h2>
   <div class="grid3">
     <div class="card">
       <div class="tag">关键词搜索</div>
@@ -148,7 +171,7 @@ HTML = r"""<!doctype html>
     </div>
   </div>
 
-  <h2>配套能力</h2>
+  <h2 id="features">配套能力</h2>
   <div class="mini">
     <div class="card"><h3>PUA 字体解码</h3><p>私有区乱码还原为可读文字，library 映射已实测 100% 还原。</p></div>
     <div class="card"><h3>缺口自动校验</h3><p>出现未收录码位即生成复核页并告警，未确认前不当作可信结论。</p></div>
@@ -158,7 +181,7 @@ HTML = r"""<!doctype html>
     <div class="card"><h3>多格式导出</h3><p>统一输出 csv / json / markdown，写入 data/ 目录。</p></div>
   </div>
 
-  <h2>命令行用法</h2>
+  <h2 id="usage">命令行用法</h2>
   <pre>python scripts/fanqie.py search 修仙 --top 30 --format csv
 python scripts/fanqie.py search 修仙 --top 30 --sort latest
 python scripts/fanqie.py library --category 玄幻 --gender 男频 --pages 3 --format json
@@ -168,12 +191,12 @@ python scripts/fanqie.py categories --format list
 python scripts/fanqie.py auth</pre>
   <p class="note">library / categories / 解码均为纯标准库，无需第三方包；仅 search 需要 <code>playwright</code> + chromium。</p>
 
-  <h2>真实采集结果</h2>
+  <h2 id="samples">真实采集结果</h2>
   <p class="stat">以下为本次运行 <code>library</code> 实时采集、已自动解码 PUA 混淆的样本（每个分类按在读人数取前 8 本）：</p>
   <div class="tabs" id="tabs"></div>
   <div id="table"></div>
 
-  <h2>分类覆盖</h2>
+  <h2 id="categories">分类覆盖</h2>
   <p class="stat" id="catstat"></p>
   <div class="tabs" id="catfilter" style="margin-top:0">
     <button class="tab active" data-f="all">全部</button>
@@ -184,13 +207,13 @@ python scripts/fanqie.py auth</pre>
   <div class="pills" id="pills"></div>
   <p class="note">分类名经 <code>categories.resolve()</code> 自动转成接口参数；点击上方按钮可按频道筛选。频道归属以前端书库 <code>/library</code> 切「读者」tab 的实际请求（女生 <code>gender=0</code> / 男生 <code>gender=1</code>）逐类派生，覆盖全部 260 个分类。</p>
 
-  <h2>安装与依赖</h2>
+  <h2 id="install">安装与依赖</h2>
   <pre>pip install playwright   # 仅 search 需要
 playwright install chromium</pre>
-  <p class="note">将本目录整体复制到 <code>~/.workbuddy/skills/fanqie-novel-data/</code> 即可被其他 AI 通过 Skill 工具调用。采集仅用于个人研究，遵守站点速率限制，不要高频并发。</p>
+  <p class="note">将本目录整体复制到宿主的 skills 目录（如 <code>~/.skills/fanqie-novel-fetcher/</code>）即可被相应工具加载。采集仅用于个人研究，遵守站点速率限制，不要高频并发。</p>
 
   <footer>
-    fanqie-novel-data · 番茄小说资料采集 · 数据来自 fanqienovel.com（采集时解码 PUA 字体混淆）。
+    fanqie-novel-fetcher · 番茄小说资料采集 · 数据来自 fanqienovel.com（采集时解码 PUA 字体混淆）。
   </footer>
 </div>
 
@@ -272,6 +295,21 @@ document.querySelectorAll('#catfilter .tab').forEach(b=>{
 renderCats();
 
 render();
+
+// 侧边目录：滚动高亮当前章节
+(function(){
+  const links = Array.from(document.querySelectorAll('#toc a'));
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  function onScroll(){
+    const y = window.scrollY + 160;
+    let idx = 0;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === idx));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
 </script>
 </body>
 </html>
